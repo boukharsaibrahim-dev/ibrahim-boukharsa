@@ -1,1236 +1,331 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ibrahim Boukharsa - Développeur Web & Mobile | Portfolio Professionnel</title>
-    
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome pour les icônes -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ibrahim Boukharsa | Mobile Application Developer</title>
+  <meta name="description" content="Portfolio of Ibrahim Boukharsa, a Junior Mobile and Web Developer based in Casablanca, specializing in Flutter, Firebase, cross-platform applications and modern web technologies.">
+  <meta name="author" content="Ibrahim Boukharsa">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boukharsaibrahim-dev.github.io/ibrahim-boukharsa/">
 
-    
-    <!-- CSS Externe -->
-    <link rel="stylesheet" href="css/style.css">
-    
-    <style>
-        :root {
-            /* Light theme */
-            --primary-color: #0f1724;
-            --secondary-color: #06b6d4;
-            --accent-color: #f97316;
-            --light-color: #f8fafc;
-            --dark-color: #0b1220;
-            --text-color: #0f1724;
-            --text-light: #6b7280;
-            --bg-color: #f9f9f9;
-            --card-bg: #ffffff;
-            --nav-bg: rgba(15, 23, 36, 0.95);
-            --border-color: rgba(0,0,0,0.05);
-            --border-radius: 10px;
-            --box-shadow: 0 8px 30px rgba(15, 23, 36, 0.08);
-            --transition: all 0.35s ease;
-            --gradient-primary: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
-            --gradient-secondary: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
-            --gradient-accent: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
-            --gradient-dark: linear-gradient(135deg, #0f1724 0%, #0b1220 100%);
-        }
-        
-        [data-theme="dark"] {
-            --primary-color: #e0e0e0;
-            --secondary-color: #38bdf8;
-            --accent-color: #fb923c;
-            --light-color: #1f2937;
-            --dark-color: #0f1724;
-            --text-color: #f9fafb;
-            --text-light: #cbd5e1;
-            --bg-color: #0f1724;
-            --card-bg: #1f2937;
-            --nav-bg: rgba(31, 41, 55, 0.95);
-            --border-color: rgba(255,255,255,0.1);
-            --box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-color);
-            line-height: 1.6;
-            overflow-x: hidden;
-            background-color: var(--bg-color);
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-        
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            position: relative;
-            margin-bottom: 60px;
-            text-align: center;
-        }
-        
-        .section-title h2 {
-            font-size: 2.8rem;
-            color: var(--primary-color);
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-        
-        .section-title::after {
-            content: '';
-            position: absolute;
-            width: 80px;
-            height: 5px;
-            background: var(--gradient-accent);
-            bottom: -20px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 3px;
-            box-shadow: 0 5px 20px rgba(249, 115, 22, 0.3);
-        }
-        
-        /* Header / Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #0f1724 0%, #1a2d4d 50%, #0b1220 100%);
-            color: white;
-            padding: 150px 0 100px;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(52, 152, 219, 0.1) 0%, transparent 70%);
-            top: -50%;
-            left: -50%;
-            animation: float 15s infinite linear;
-        }
-        
-        @keyframes float {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        .hero-content {
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-        
-        .profile-img {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid rgba(255, 255, 255, 0.3);
-            margin-bottom: 30px;
-            box-shadow: 0 0 40px rgba(6, 182, 212, 0.4), 0 0 80px rgba(6, 182, 212, 0.15);
-            animation: floatUpDown 3s ease-in-out infinite;
-            position: relative;
-        }
-        
-        .profile-img::after {
-            content: '';
-            position: absolute;
-            inset: -3px;
-            border: 3px solid transparent;
-            border-image: linear-gradient(135deg, #06b6d4, #3b82f6) 1;
-            border-radius: 50%;
-            animation: spin 4s linear infinite;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
-            70% { box-shadow: 0 0 0 20px rgba(52, 152, 219, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
-        }
-        
-        @keyframes floatUpDown {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-        
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            animation: fadeInUp 1s ease;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 30px;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-        
-        .btn-custom {
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-weight: 500;
-            transition: var(--transition);
-            margin: 0 10px 10px;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-        
-        .btn-primary-custom {
-            background: var(--gradient-secondary);
-            border: none;
-            color: white;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn-primary-custom::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        
-        .btn-primary-custom:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 18px 45px rgba(124, 58, 237, 0.45);
-        }
-        
-        .btn-primary-custom:hover::before {
-            opacity: 1;
-        }
-        
-        .btn-outline-light-custom {
-            border: 2px solid white;
-            color: white;
-            background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(5px);
-            font-weight: 600;
-            transition: var(--transition);
-            position: relative;
-        }
-        
-        .btn-outline-light-custom::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--card-bg);
-            border-radius: 30px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-        }
-        
-        .btn-outline-light-custom:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-        
-        .btn-outline-light-custom:hover::before {
-            opacity: 1;
-        }
-        
-        .btn-outline-light-custom:hover {
-            color: var(--primary-color);
-        }
-        
-        /* Navigation */
-        .navbar {
-            background: rgba(15, 23, 36, 0.95);
-            padding: 15px 0;
-            transition: var(--transition);
-            box-shadow: 0 8px 32px rgba(6, 182, 212, 0.08);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(6, 182, 212, 0.1);
-        }
-        
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            background: var(--gradient-accent);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .nav-link {
-            font-weight: 500;
-            margin: 0 10px;
-            transition: var(--transition);
-            position: relative;
-            color: white !important;
-        }
-        
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            background: var(--gradient-accent);
-            bottom: 0;
-            left: 0;
-            transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        
-        .nav-link:hover {
-            color: var(--secondary-color) !important;
-        }
-        
-        /* About Section */
-        .about {
-            background-color: var(--light-color);
-        }
-        
-        .about .portfolio-item,
-        .about .skill-item,
-        .portfolio .portfolio-item {
-            animation: none !important;
-            opacity: 1 !important;
-            transform: none !important;
-        }
-        
-        .social-links {
-            margin-top: 30px;
-        }
-        
-        .social-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 45px;
-            height: 45px;
-            background: var(--gradient-primary);
-            color: white;
-            border-radius: 50%;
-            margin-right: 15px;
-            transition: var(--transition);
-            animation: none;
-            text-decoration: none;
-            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.3);
-            position: relative;
-        }
-        
-        .social-icon::before {
-            content: '';
-            position: absolute;
-            inset: -2px;
-            background: var(--gradient-primary);
-            border-radius: 50%;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.35s ease;
-        }
-        
-        .social-icon:hover {
-            transform: translateY(-6px) scale(1.12);
-            box-shadow: 0 15px 35px rgba(6, 182, 212, 0.4);
-        }
-        
-        .social-icon:hover::before {
-            opacity: 0.5;
-            filter: blur(8px);
-        }
-        
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-        
-        .feature-icon {
-            font-size: 2rem;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 15px;
-            animation: none;
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-        
-        .feature-icon:hover {
-            transform: scale(1.05);
-        }
-        
-        /* Portfolio Section */
-        .portfolio {
-            background-color: #fff;
-        }
-        
-        .portfolio-item {
-            margin-bottom: 30px;
-            transition: var(--transition);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: 0 10px 40px rgba(15, 23, 36, 0.1);
-            opacity: 1 !important;
-            transform: translateY(0) !important;
-            position: relative;
-        }
-        
-        .portfolio-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-            transition: left 0.5s ease;
-            z-index: 1;
-        }
-        
-        .portfolio-item:hover::before {
-            left: 100%;
-        }
-        
-        .portfolio-item:hover {
-            transform: translateY(-8px) !important;
-            box-shadow: 0 25px 50px rgba(6, 182, 212, 0.15);
-        }
-        
-        .portfolio-card {
-            background-color: white;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .portfolio-content {
-            padding: 25px;
-            background-color: white;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .portfolio-content h4 {
-            color: var(--primary-color);
-            font-weight: 700;
-            margin-bottom: 12px;
-            font-size: 1.25rem;
-        }
-        
-        .portfolio-content p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-        
-        .project-tech {
-            margin-top: 10px;
-        }
-        
-        .tech-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
-            color: white;
-            padding: 6px 14px;
-            border-radius: 25px;
-            font-size: 0.8rem;
-            margin-right: 8px;
-            margin-bottom: 6px;
-            font-weight: 600;
-            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
-            transition: var(--transition);
-        }
-        
-        .tech-badge:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(6, 182, 212, 0.35);
-        }
-        
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ibrahim Boukharsa | Junior Flutter & Mobile Developer">
+  <meta property="og:description" content="Junior Mobile and Web Developer based in Casablanca, specializing in Flutter, Firebase, cross-platform applications and modern web technologies.">
+  <meta property="og:image" content="assets/images/picofme.jpg">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ibrahim Boukharsa | Mobile Application Developer">
+  <meta name="twitter:description" content="Portfolio of Ibrahim Boukharsa, a Junior Mobile and Web Developer based in Casablanca.">
+  <meta name="twitter:image" content="assets/images/picofme.jpg">
 
-        
-        /* Skills Section */
-        .skills {
-            background-color: var(--light-color);
-        }
-        
-        .skill-item {
-            margin-bottom: 30px;
-            opacity: 0;
-            transform: translateX(-20px);
-            transition: all 0.6s ease;
-        }
-        
-        .skill-item.visible {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        
-        .skill-info {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-        
-        .skill-bar {
-            height: 10px;
-            background-color: #e9ecef;
-            border-radius: 5px;
-            overflow: hidden;
-        }
-        
-        .skill-progress {
-            height: 100%;
-            background: var(--gradient-primary);
-            border-radius: 5px;
-            width: 0;
-            transition: width 1.5s ease-in-out;
-        }
-        
-        /* Contact Section */
-        .contact {
-            background-color: white;
-        }
-        
-        .contact-form {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(10px);
-            padding: 50px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(6, 182, 212, 0.1);
-            border: 1px solid rgba(6, 182, 212, 0.2);
-        }
-        
-        .form-control {
-            padding: 14px 18px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            border: 2px solid rgba(6, 182, 212, 0.2);
-            transition: var(--transition);
-            background-color: rgba(255, 255, 255, 0.9);
-            font-weight: 500;
-        }
-        
-        .form-control:focus {
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
-            background-color: white;
-        }
-        
-        .submit-btn {
-            background: var(--gradient-secondary);
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: var(--transition);
-            width: 100%;
-            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .submit-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.2);
-            transition: left 0.5s ease;
-        }
-        
-        .submit-btn:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 40px rgba(124, 58, 237, 0.4);
-        }
-        
-        .submit-btn:hover::before {
-            left: 100%;
-        }
-        
-        /* Modal Styles */
-        .modal-content {
-            border-radius: var(--border-radius);
-            border: none;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-        
-        .modal-header {
-            border-bottom: 1px solid #e9ecef;
-            padding: 20px 30px;
-        }
-        
-        .modal-body {
-            padding: 30px;
-        }
-        
-        .modal-project-img {
-            width: 100%;
-            border-radius: var(--border-radius);
-            margin-bottom: 20px;
-        }
-        
-        .project-gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .project-gallery img {
-            width: 100%;
-            border-radius: var(--border-radius);
-        }
-        
-        /* Footer */
-        footer {
-            background: var(--gradient-dark);
-            color: white;
-            padding: 30px 0;
-            text-align: center;
-        }
-        
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        /* Floating Elements */
-        .floating-element {
-            position: absolute;
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            animation: floatRandom 15s infinite linear;
-        }
-        
-        @keyframes floatRandom {
-            0% {
-                transform: translate(0, 0) rotate(0deg);
-            }
-            25% {
-                transform: translate(50px, 50px) rotate(90deg);
-            }
-            50% {
-                transform: translate(100px, 0) rotate(180deg);
-            }
-            75% {
-                transform: translate(50px, -50px) rotate(270deg);
-            }
-            100% {
-                transform: translate(0, 0) rotate(360deg);
-            }
-        }
-        
-        /* Responsive Adjustments */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-            
-            .project-gallery {
-                grid-template-columns: 1fr;
-            }
-            
-            .section-title h2 {
-                font-size: 2rem;
-            }
-        }
-        /* Remove global disabling of animations so custom animations work */
-    </style>
+  <link rel="icon" href="assets/images/picofme.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components/section-header.css">
+  <link rel="stylesheet" href="css/components/contact.css">
+  <link rel="stylesheet" href="css/components/education.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ibrahim Boukharsa",
+    "jobTitle": "Mobile Application Developer",
+    "email": "mailto:boukharsaibrahim@gmail.com",
+    "telephone": "+212605328081",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Casablanca",
+      "addressCountry": "MA"
+    },
+    "sameAs": [
+      "https://github.com/boukharsaibrahim-dev",
+      "https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Ibrahim Boukharsa Portfolio",
+    "description": "Portfolio of Ibrahim Boukharsa, Mobile Application Developer.",
+    "inLanguage": ["en", "fr"]
+  }
+  </script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#"><i class="fas fa-code me-2"></i>IBRAHIM BOUKHARSA</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item">
-                        <a class="nav-link" href="#home" data-i18n="nav.home">Accueil</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about" data-i18n="nav.about">À propos</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#skills" data-i18n="nav.skills">Compétences</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#stats" data-i18n="nav.stats">Stats</a>
-                    </li>
-                    <!-- Certifications section removed as requested -->
-                    <li class="nav-item">
-                        <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
-                    </li>
-                    <li class="nav-item ms-3">
-                        <button id="themeToggle" class="btn btn-sm btn-outline-light" title="Toggle dark/light">
-                            <i class="fas fa-moon"></i>
-                        </button>
-                    </li>
-                    <li class="nav-item ms-2">
-                        <select id="langSelect" class="form-select form-select-sm" style="width:auto;">
-                            <option value="fr">FR</option>
-                            <option value="en">EN</option>
-                        </select>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <img src="assets/images/PICOFME.jpg" alt="Photo de Ibrahim Boukharsa" class="profile-img">
-                <h1>Ibrahim Boukharsa</h1>
-                <p data-i18n="hero.tagline">Développeur Web & Mobile passionné, créant des solutions innovantes avec les technologies modernes</p>
-                <div class="hero-buttons">
-                    <a href="#portfolio" class="btn btn-primary-custom btn-custom"><i class="fas fa-briefcase me-2"></i><span data-i18n="hero.projects">Voir mes projets</span></a>
-                    <a href="assets/pdf/CV De Ibrahim Boukharsa.pdf" class="btn btn-outline-light-custom btn-custom" download><i class="fas fa-download me-2"></i><span data-i18n="cta.downloadCv">Télécharger mon CV</span></a>
-                </div>
-            </div>
-        </div>
-        
-
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-title">
-                <h2 data-i18n="section.about.title">À propos de moi</h2>
-            </div>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="feature-icon">
-                        <i class="fas fa-user"></i>
-                    </div>
-                    <h3 data-i18n="about.whoami">Qui suis-je ?</h3>
-                    <p data-i18n="about.p1">Je suis Ibrahim Boukharsa, un développeur web et mobile passionné par la création d'applications et de sites web performants. Bien que je n'aie pas encore d'expérience professionnelle, j'ai développé plusieurs projets personnels qui démontrent mes compétences et ma passion pour le développement.</p>
-                    <p data-i18n="about.p2">Je suis constamment à la recherche de nouveaux défis et d'opportunités d'apprentissage pour améliorer mes compétences et rester à jour avec les dernières tendances technologiques.</p>
-                    
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="social-icon" title="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/boukharsaibrahim-dev" target="_blank" class="social-icon" title="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://wa.me/qr/A6IXHN5WWONQN1" target="_blank" class="social-icon" title="WhatsApp">
-                            <i class="fab fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="feature-icon">
-                        <i class="fas fa-cogs"></i>
-                    </div>
-                    <h3>Mes compétences générales</h3>
-                    <ul class="list-unstyled">
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Développement front-end (HTML, CSS, BOOTSTRAP, JavaScript)</li>
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Développement back-end (PHP, PYTHON, C++, JAVA, MySQL)</li>
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Développement d'applications mobiles</li>
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Conception d'interfaces utilisateur responsives</li>
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Développement d'applications web complètes</li>
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Gestion de bases de données</li>
-                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Résolution de problèmes et débogage</li>
-                    </ul>
-                    <a href="assets/pdf/CV De Ibrahim Boukharsa.pdf" class="btn btn-primary-custom btn-custom mt-3" download><i class="fas fa-download me-2"></i>Télécharger mon CV</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="portfolio">
-        <div class="container">
-            <div class="section-title">
-                <h2 data-i18n="nav.portfolio">Mes Projets</h2>
-            </div>
-            
-            <!-- Grille de projets -->
-            <div class="row" id="portfolio-grid">
-                <!-- Projet 1 - Coffee Shop -->
-                <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
-                    <div class="portfolio-card">
-                        <div class="project-badges">
-                            <span class="badge-status completed">Complété</span>
-                            <span class="badge-difficulty intermediate">Intermédiaire</span>
-                        </div>
-                        <div class="portfolio-content">
-                            <div class="feature-icon">
-                                <i class="fas fa-coffee"></i>
-                            </div>
-                            <h4>Site Web Coffee Shop</h4>
-                            <p class="project-dates"><i class="far fa-calendar me-1"></i>Jan - Mar 2024</p>
-                            <p>Site web complet pour un café avec présentation des produits, menu en ligne et système de réservation.</p>
-                            <div class="project-tech">
-                                <span class="tech-badge">HTML</span>
-                                <span class="tech-badge">CSS</span>
-                                <span class="tech-badge">JavaScript</span>
-                                <span class="tech-badge">PHP</span>
-                                <span class="tech-badge">MySQL</span>
-                                <span class="tech-badge">Bootstrap</span>
-                            </div>
-                            <button class="btn btn-sm btn-outline-primary view-project mt-3" data-bs-toggle="modal" data-bs-target="#projectModal" data-id="1"><i class="fas fa-arrow-right me-1"></i><span data-i18n="project.viewDetails">Voir Détails</span></button>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Projet 2 - Système de Gestion Hôtelière -->
-                <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
-                    <div class="portfolio-card">
-                        <div class="project-badges">
-                            <span class="badge-status completed">Complété</span>
-                            <span class="badge-difficulty advanced">Avancé</span>
-                        </div>
-                        <div class="portfolio-content">
-                            <div class="feature-icon">
-                                <i class="fas fa-hotel"></i>
-                            </div>
-                            <h4>Système de Gestion Hôtelière</h4>
-                            <p class="project-dates"><i class="far fa-calendar me-1"></i>Apr - Jun 2024</p>
-                            <p>Application web de gestion hôtelière avec réservations, gestion des chambres et facturation.</p>
-                            <div class="project-tech">
-                                <span class="tech-badge">HTML</span>
-                                <span class="tech-badge">CSS</span>
-                                <span class="tech-badge">JavaScript</span>
-                                <span class="tech-badge">PHP</span>
-                                <span class="tech-badge">MySQL</span>
-                                <span class="tech-badge">Bootstrap</span>
-                            </div>
-                            <button class="btn btn-sm btn-outline-primary view-project mt-3" data-bs-toggle="modal" data-bs-target="#projectModal" data-id="2"><i class="fas fa-arrow-right me-1"></i><span data-i18n="project.viewDetails">Voir Détails</span></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Projet 3 - Portfolio -->
-                <div class="col-lg-4 col-md-6 portfolio-item" data-category="web">
-                    <div class="portfolio-card">
-                        <div class="project-badges">
-                            <span class="badge-status ongoing">En cours</span>
-                            <span class="badge-difficulty intermediate">Intermédiaire</span>
-                        </div>
-                        <div class="portfolio-content">
-                            <div class="feature-icon">
-                                <i class="fas fa-laptop-code"></i>
-                            </div>
-                            <h4>Portfolio Personnel</h4>
-                            <p class="project-dates"><i class="far fa-calendar me-1"></i>Jul 2024 - Now</p>
-                            <p>Site portfolio responsive présentant mes compétences et projets avec design moderne et animations.</p>
-                            <div class="project-tech">
-                                <span class="tech-badge">HTML</span>
-                                <span class="tech-badge">CSS</span>
-                                <span class="tech-badge">JavaScript</span>
-                                <span class="tech-badge">Bootstrap</span>
-                            </div>
-                            <button class="btn btn-sm btn-outline-primary view-project mt-3" data-bs-toggle="modal" data-bs-target="#projectModal" data-id="3"><i class="fas fa-arrow-right me-1"></i><span data-i18n="project.viewDetails">Voir Détails</span></button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Projet 4 - Application de Gestion de Stock -->
-                <div class="col-lg-4 col-md-6 portfolio-item" data-category="desktop">
-                    <div class="portfolio-card">
-                        <div class="project-badges">
-                            <span class="badge-status completed">Complété</span>
-                            <span class="badge-difficulty beginner">Débutant</span>
-                        </div>
-                        <div class="portfolio-content">
-                            <div class="feature-icon">
-                                <i class="fas fa-boxes"></i>
-                            </div>
-                            <h4>Application de Gestion de Stock</h4>
-                            <p class="project-dates"><i class="far fa-calendar me-1"></i>Feb - Mar 2024</p>
-                            <p>Application desktop pour la gestion de stock avec interface graphique et base de données.</p>
-                            <div class="project-tech">
-                                <span class="tech-badge">Python</span>
-                                <span class="tech-badge">Tkinter</span>
-                                <span class="tech-badge">SQLite</span>
-                            </div>
-                            <button class="btn btn-sm btn-outline-primary view-project mt-3" data-bs-toggle="modal" data-bs-target="#projectModal" data-id="4"><i class="fas fa-arrow-right me-1"></i><span data-i18n="project.viewDetails">Voir Détails</span></button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
-
-    <!-- Modal pour les projets -->
-    <div class="modal fade" id="projectModal" tabindex="-1">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="projectModalTitle" data-i18n="modal.title">Détails du Projet</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body" id="projectModalBody">
-                    <!-- Contenu dynamique -->
-                </div>
-            </div>
-        </div>
+  <div class="splash-screen" id="splashScreen" aria-hidden="true">
+    <div class="splash-card">
+      <div class="developer-mark">&lt;/&gt;</div>
+      <p class="splash-name">Ibrahim Boukharsa</p>
+      <p class="splash-role">Mobile Application Developer</p>
+     
+      <span class="splash-progress"></span>
     </div>
+  </div>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <div class="section-title">
-                <h2 data-i18n="nav.skills">Mes Compétences</h2>
+  <header class="site-header" id="siteHeader">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Ibrahim Boukharsa home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span class="brand-text">Ibrahim Boukharsa</span>
+      </a>
+
+      <div class="nav-panel" id="navPanel">
+        <a class="nav-link active" href="#home" data-i18n="nav.home">Home</a>
+        <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+        <a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a>
+        <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
+        <a class="nav-link" href="#technologies" data-i18n="nav.technologies">Technologies</a>
+        <a class="nav-link" href="#education" data-i18n="nav.education">Education</a>
+        <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to light theme" title="Theme">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+        </button>
+        <label class="sr-only" for="languageSelect">Language</label>
+        <select class="language-select" id="languageSelect" aria-label="Select language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+        </select>
+        <a class="nav-cv" href="assets/pdf/cv de ibrahim boukharsa.pdf" download data-i18n="nav.cv">Download CV</a>
+        <button class="menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Open menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section" id="home" data-section>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          
+          <p class="hero-greeting" data-i18n="hero.greeting">Hello, I&apos;m</p>
+          <h1>Ibrahim Boukharsa</h1>
+          <p class="hero-role" data-i18n="hero.role">Mobile Application Developer</p>
+          <p class="hero-subrole" data-i18n="hero.subrole">Junior Mobile & Web Developer</p>
+          <p class="hero-description" data-i18n="hero.description">I build performant and user-friendly cross-platform applications using Flutter, Firebase, clean architecture and modern web technologies.</p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects" data-i18n="hero.projects">View My Projects</a>
+            <a class="button button-secondary" href="assets/pdf/cv de ibrahim boukharsa.pdf" download data-i18n="hero.cv">Download My CV</a>
+            <a class="button button-ghost" href="#contact" data-i18n="hero.contact">Contact Me</a>
+          </div>
+
+          <div class="hero-meta" aria-label="Contact and location">
+            <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Casablanca, Morocco</span>
+            <div class="social-links">
+              <a href="https://github.com/boukharsaibrahim-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fa-brands fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="mailto:boukharsaibrahim@gmail.com" aria-label="Send email"><i class="fa-solid fa-envelope"></i></a>
+              <a href="https://wa.me/qr/A6IXHN5WWONQN1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fab fa-html5 me-2"></i>HTML/CSS</span>
-                            <span>85%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="85"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fab fa-js-square me-2"></i>JavaScript</span>
-                            <span>75%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="75"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fab fa-php me-2"></i>PHP</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fab fa-python me-2"></i>Python</span>
-                            <span>80%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="80"></div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6">
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fas fa-database me-2"></i>MySQL</span>
-                            <span>75%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="75"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fab fa-java me-2"></i>Java</span>
-                            <span>40%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="40"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fas fa-mobile-alt me-2"></i>Kotlin</span>
-                            <span>60%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="60"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-item">
-                        <div class="skill-info">
-                            <span><i class="fas fa-copyright me-2"></i>C++</span>
-                            <span>50%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" data-width="50"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
+
+        <div class="hero-portrait reveal">
+          <div class="portrait-frame">
+            <img src="assets/images/picofme.jpg" alt="Portrait of Ibrahim Boukharsa" width="420" height="420" fetchpriority="high">
+          </div>
+          
+        </div>
+      </div>
     </section>
 
-    <!-- Stats Section -->
-    <section id="stats" class="stats">
-        <div class="container">
-            <div class="section-title">
-                <h2 data-i18n="section.stats.title">Mon Impact & Réalisations</h2>
-                <p class="subtitle-contact" data-i18n="stats.subtitle">Des chiffres qui parlent de mon expertise</p>
-            </div>
-            
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="stat-card">
-                        <div class="stat-number animate-count">
-                            <span class="counter" data-target="4">0</span><span class="plus">+</span>
-                        </div>
-                        <h5 data-i18n="stats.card1.title">Projets Complétés</h5>
-                        <p data-i18n="stats.card1.desc">Applications web, desktop et sites responsives</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="stat-card">
-                        <div class="stat-number animate-count">
-                            <span class="counter" data-target="8">0</span><span class="plus">+</span>
-                        </div>
-                        <h5 data-i18n="stats.card2.title">Technologies Maîtrisées</h5>
-                        <p data-i18n="stats.card2.desc">Front-end, back-end et outils modernes</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="stat-card">
-                        <div class="stat-number animate-count">
-                            <span class="counter" data-target="100">0</span><span class="percent">%</span>
-                        </div>
-                        <h5 data-i18n="stats.card3.title">Performance Code</h5>
-                        <p data-i18n="stats.card3.desc">Optimisation et bonnes pratiques</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="stat-card">
-                        <div class="stat-number animate-count">
-                            <span class="counter" data-target="24">0</span><span class="slash">/</span><span>7</span>
-                        </div>
-                        <h5 data-i18n="stats.card4.title">Support & Disponibilité</h5>
-                        <p data-i18n="stats.card4.desc">Toujours prêt pour de nouveaux défis</p>
-                    </div>
-                </div>
-            </div>
+    <section class="section about" id="about" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="about.label">ABOUT ME</span>
+          <h2 data-i18n="about.title">Building useful and scalable digital experiences</h2>
+          <p data-i18n="about.description">A focused profile of my development approach, strengths and technical direction.</p>
         </div>
+        <div class="about-content reveal">
+          <p data-i18n="about.p1">I am a Junior Mobile & Web Developer with practical experience in developing performance-oriented cross-platform applications, clean architecture and user-centered interfaces.</p>
+          <p data-i18n="about.p2">I have solid knowledge of mobile development using Flutter, Dart, Java and Kotlin, as well as real-time applications with multiple user roles.</p>
+          <p data-i18n="about.p3">I am rigorous, autonomous, results-oriented and motivated to join a dynamic technical team where I can contribute to impactful digital products and continue improving my skills.</p>
+         
+        </div>
+      </div>
     </section>
 
-    <!-- Certifications Section (hidden as requested) -->
-    <!--
-    <section id="certifications" class="certifications">
-        <div class="container">
-            <div class="section-title">
-                <h2>Certifications & Formations</h2>
-                <p class="subtitle-contact">Apprentissage continu pour rester à jour</p>
-            </div>
-            
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="cert-card">
-                        <div class="cert-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h5>Développement Web Complet</h5>
-                        <p class="cert-issuer">Formation autodidacte</p>
-                        <p class="cert-description">Maîtrise complète du développement Web moderne avec HTML5, CSS3, JavaScript, PHP, MySQL et frameworks.</p>
-                        <span class="cert-date">2023 - 2024</span>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="cert-card">
-                        <div class="cert-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <h5>Design Responsive & Mobile</h5>
-                        <p class="cert-issuer">Projets Pratiques</p>
-                        <p class="cert-description">Conception d'interfaces mobile-first avec Bootstrap, Flexbox et Grid pour tous les appareils.</p>
-                        <span class="cert-date">2024</span>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-4">
-                    <div class="cert-card">
-                        <div class="cert-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <h5>Base de Données & Backend</h5>
-                        <p class="cert-issuer">Expertise Développée</p>
-                        <p class="cert-description">Gestion de bases de données MySQL, développement API, authentification et évolutivité des applications.</p>
-                        <span class="cert-date">2023 - 2024</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row mt-5 pt-5 border-top border-light justify-content-center">
-                <div class="col-lg-8 text-center">
-                    <h5 class="mb-4">Documents & certificats disponibles</h5>
-                    <div class="d-flex flex-wrap justify-content-center gap-3">
-                        <a href="assets/pdf/CV De Ibrahim Boukharsa.pdf" class="btn btn-sm btn-outline-secondary" download>
-                            <i class="fas fa-file-pdf me-1"></i>CV Détaillé
-                        </a>
-                        <a href="assets/pdf/cc.pdf" class="btn btn-sm btn-outline-secondary" download>
-                            <i class="fas fa-certificate me-1"></i>Certificats
-                        </a>
-                    </div>
-                </div>
-            </div>
+    <section class="section" id="experience" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="experience.label">EXPERIENCE</span>
+          <h2 data-i18n="experience.title">Professional Experience</h2>
+          <p data-i18n="experience.description">Practical work in mobile development, teamwork and delivery inside a professional environment.</p>
         </div>
-    </section>
-    -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-title">
-                <h2>Commençons à Travailler Ensemble</h2>
-                <p class="subtitle-contact">Je suis disponible pour des opportunités d'emploi, des stages ou des collaborations. N'hésitez pas à me contacter!</p>
+        <article class="timeline-card reveal">
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div>
+            <p class="card-kicker">January 2026 - April 2026 · Casablanca, Morocco</p>
+            <h3>Mobile Developer Intern</h3>
+            <p class="card-subtitle">Fanis Network · Digital marketing agency</p>
+            <p data-i18n="experience.context">Contributed to client mobile applications in a real professional environment, collaborating with a technical team using Agile methodology.</p>
+            <ul class="check-list">
+              <li>Designed and developed new features for client mobile applications.</li>
+              <li>Collaborated with the technical team using an Agile methodology.</li>
+              <li>Delivered assigned tasks within the required deadlines.</li>
+              <li>Participated in code reviews and functional testing.</li>
+              <li>Helped improve front-end and back-end integration.</li>
+              <li>Contributed to the reliability of deliverables.</li>
+            </ul>
+            <div class="tag-row">
+              <span>Flutter</span><span>Firebase</span><span>Provider</span><span>Git</span><span>REST API</span><span>Agile</span>
             </div>
-            
-            <!-- Contact Info Cards -->
-            <div class="row mb-5">
-                <div class="col-md-4 text-center mb-4">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <h5>Email</h5>
-                        <p><a href="mailto:boukharsaibrahim@gmail.com">boukharsaibrahim@gmail.com</a></p>
-                    </div>
-                </div>
-                <div class="col-md-4 text-center mb-4">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fab fa-linkedin"></i>
-                        </div>
-                        <h5>LinkedIn</h5>
-                        <p><a href="https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank">Voir le profil</a></p>
-                    </div>
-                </div>
-                <div class="col-md-4 text-center mb-4">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <h5>GitHub</h5>
-                        <p><a href="https://github.com/boukharsaibrahim-dev" target="_blank">Voir les projets</a></p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-form">
-                        <h4 class="mb-4 text-center">Envoyez-moi un Message</h4>
-                        <form id="contactForm" action="https://formsubmit.co/boukharsaibrahim@gmail.com" method="POST">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <input type="text" name="name" class="form-control" placeholder="Votre nom" data-i18n="contact.name" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="email" name="email" class="form-control" placeholder="Votre email" data-i18n="contact.email" required>
-                                </div>
-                            </div>
-                            <input type="text" name="subject" class="form-control" placeholder="Sujet / Type d'opportunité" data-i18n="contact.subject" required>
-                            <textarea class="form-control" name="message" rows="5" placeholder="Votre message..." data-i18n="contact.message" required></textarea>
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_next" value="https://yourdomain.com/success.html">
-                            <button type="submit" class="submit-btn"><i class="fas fa-paper-plane me-2"></i><span data-i18n="contact.send">Envoyer le message</span></button>
-                        </form>
-                        <div id="formMessage" class="mt-3 text-center" style="display: none;"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CTA Section for Employers -->
-            <div class="row mt-5 pt-5 border-top border-light">
-                <div class="col-md-6 mb-4">
-                    <div class="cta-box">
-                        <h5><i class="fas fa-file-pdf me-2 text-danger"></i><span data-i18n="cta.cvHeading">Télécharger mon CV</span></h5>
-                        <p data-i18n="cta.cvDesc">Consulte mon CV complet pour une vue d'ensemble de mes compétences et expériences.</p>
-                        <a href="assets/pdf/CV De Ibrahim Boukharsa.pdf" class="btn btn-sm btn-primary-custom" download>
-                            <i class="fas fa-download me-1"></i><span data-i18n="cta.downloadCv">Télécharger</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6 mb-4">
-                    <div class="cta-box">
-                        <h5><i class="fas fa-briefcase me-2"></i><span data-i18n="cta.portfolioHeading">Voir mes Projets</span></h5>
-                        <p data-i18n="cta.portfolioDesc">Explore mon portefeuille de projets web et applications complètes.</p>
-                        <a href="#portfolio" class="btn btn-sm btn-primary-custom">
-                            <i class="fas fa-arrow-up me-1"></i><span data-i18n="cta.goPortfolio">Aller au Portfolio</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p data-i18n="footer.text">&copy; 2026 Ibrahim Boukharsa. Tous droits réservés.</p>
-            <div class="mt-3">
-                <a href="https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" class="text-light me-3"><i class="fab fa-linkedin fa-lg"></i></a>
-                <a href="https://github.com/boukharsaibrahim-dev" target="_blank" class="text-light me-3"><i class="fab fa-github fa-lg"></i></a>
-                <a href="https://wa.me/qr/A6IXHN5WWONQN1" target="_blank" class="text-light me-3"><i class="fab fa-whatsapp fa-lg"></i></a>
-            </div>
+    <section class="section projects" id="projects" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="projects.label">PROJECTS</span>
+          <h2 data-i18n="projects.title">Featured Projects</h2>
+          <p data-i18n="projects.description">Selected applications and digital products built with a focus on usability, structure and real workflows.</p>
         </div>
-    </footer>
+        <div class="project-grid" id="featuredProjects" aria-live="polite"></div>
+        <div class="other-projects reveal">
+          <h3 data-i18n="projects.other">Other Projects</h3>
+          <div class="other-project-grid" id="otherProjects"></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Bootstrap 5 JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
-    
+    <section class="section technologies" id="technologies" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="tech.label">MY TECH STACK</span>
+          <h2 data-i18n="tech.title">Technologies I Use</h2>
+          <p data-i18n="tech.description">Technologies, frameworks and tools I use to build modern mobile and web applications.</p>
+        </div>
+      </div>
+      <div class="marquee-shell reveal" aria-label="Technology list">
+        <div class="marquee-track" id="technologyTrack"></div>
+      </div>
+    </section>
 
-    
-    <!-- Script personnalisé -->
-    <script src="js/script.js"></script>
+    <section class="section" id="education" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="education.label">EDUCATION</span>
+          <h2 data-i18n="education.title">Education and Training</h2>
+          <p data-i18n="education.description">My academic journey and professional training in digital development, mobile applications and entrepreneurship.</p>
+        </div>
+        <ol class="education-timeline" id="educationTimeline" aria-label="Education timeline"></ol>
+      </div>
+    </section>
+
+    <section class="section certifications" id="certifications" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="cert.label">CERTIFICATIONS</span>
+          <h2 data-i18n="cert.title">Certifications and Continuous Learning</h2>
+          <p data-i18n="cert.description">Continuous learning milestones that strengthen my programming and web development foundation.</p>
+        </div>
+        <div class="cert-grid" id="certificationGrid"></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" data-section>
+      <div class="container">
+        <div class="section-heading centered reveal" data-section-header>
+          <span data-i18n="contact.label">CONTACT</span>
+          <h2 data-i18n="contact.title">Let&apos;s build something useful together</h2>
+          <p data-i18n="contact.description">I am open to Junior Mobile Developer, Junior Web Developer, Flutter Developer and collaborative project opportunities.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+          <div class="contact-methods">
+            <a href="mailto:boukharsaibrahim@gmail.com"><i class="fa-solid fa-envelope"></i><span>boukharsaibrahim@gmail.com</span></a>
+            <a href="tel:+212605328081"><i class="fa-solid fa-phone"></i><span>+212 605 328 081</span></a>
+            <span><i class="fa-solid fa-location-dot"></i><span>Casablanca, Morocco</span></span>
+          </div>
+          <div class="social-links large">
+            <a href="https://github.com/boukharsaibrahim-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="mailto:boukharsaibrahim@gmail.com" aria-label="Send email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://wa.me/qr/A6IXHN5WWONQN1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+          </div>
+
+          <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field-group">
+            <label for="fullName" data-i18n="form.name">Full name</label>
+            <input id="fullName" name="name" type="text" autocomplete="name" aria-describedby="fullNameError" required>
+            <p class="field-error" id="fullNameError"></p>
+          </div>
+          <div class="field-group">
+            <label for="email" data-i18n="form.email">Email Address</label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailError" required>
+            <p class="field-error" id="emailError"></p>
+          </div>
+          <div class="field-group">
+            <label for="subject" data-i18n="form.subject">Subject</label>
+            <input id="subject" name="subject" type="text" aria-describedby="subjectError" required>
+            <p class="field-error" id="subjectError"></p>
+          </div>
+          <div class="field-group">
+            <label for="message" data-i18n="form.message">Message</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="messageError" required></textarea>
+            <p class="field-error" id="messageError"></p>
+          </div>
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="botcheck">Leave this field empty</label>
+            <input id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="button button-primary submit-button" type="submit" data-i18n="form.submit">Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-intro">
+        <a class="brand footer-brand" href="#home">
+          <span class="brand-mark">&lt;/&gt;</span>
+          <span class="brand-text">Ibrahim Boukharsa</span>
+        </a>
+        <p>Mobile Application Developer</p>
+      </div>
+      <p>© 2026 Ibrahim Boukharsa. All rights reserved.</p>
+      <div class="footer-actions">
+        <div class="social-links">
+          <a href="https://github.com/boukharsaibrahim-dev" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:boukharsaibrahim@gmail.com" aria-label="Send email"><i class="fa-solid fa-envelope"></i></a>
+          <a href="https://wa.me/qr/A6IXHN5WWONQN1" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <a class="back-top" href="#home" data-i18n="footer.top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+    <div class="dialog-inner">
+      <button class="icon-button dialog-close" id="dialogClose" type="button" aria-label="Close project details">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div id="projectDialogContent"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/script.js"></script>
 </body>
 </html>

@@ -1,523 +1,509 @@
-// Script principal pour Ibrahim Boukharsa Portfolio
+import { initContactForm } from "./components/contact-form.js";
+import { renderEducationTimeline } from "./components/education-timeline.js";
+import { initSectionHeaders } from "./components/section-header.js";
 
-
-// Données des projets pour les modales
-const projects = {
-    1: {
-        title: "Site Web Coffee Shop",
-        category: "Application Web",
-        status: "Complété",
-        difficulty: "Intermédiaire",
-        startDate: "Jan 2024",
-        endDate: "Mar 2024",
-        description: "Site web complet pour un café avec présentation des produits et système de réservation.",
-        fullDescription: "Ce projet est un site web complet développé pour un café fictif. Il présente les différents produits, un menu détaillé et inclut un système de réservation en ligne. Le site est entièrement responsive et offre une expérience utilisateur optimale sur tous les appareils. J'ai développé ce projet en utilisant HTML, CSS, JavaScript pour le front-end, et PHP avec MySQL pour le back-end.",
-        technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "Bootstrap"],
-        images: [
-            "https://via.placeholder.com/800x450/3498db/ffffff?text=Coffee+Shop+1",
-            "https://via.placeholder.com/800x450/e74c3c/ffffff?text=Coffee+Shop+2",
-            "https://via.placeholder.com/800x450/2ecc71/ffffff?text=Coffee+Shop+3"
-        ],
-        features: [
-            "Design responsive et moderne",
-            "Système de réservation en ligne",
-            "Menu interactif avec filtres",
-            "Interface d'administration",
-            "Base de données pour stocker les réservations"
-        ],
-        results: [
-            "✓ 5+ pages optimisées",
-            "✓ Passage tous les tests responsive",
-            "✓ Temps de chargement < 2s"
-        ],
-        liveLink: "#",
-        githubLink: "#"
-    },
-    2: {
-        title: "Système de Gestion Hôtelière",
-        category: "Application Web",
-        status: "Complété",
-        difficulty: "Avancé",
-        startDate: "Apr 2024",
-        endDate: "Jun 2024",
-        description: "Application web de gestion hôtelière avec réservations et facturation.",
-        fullDescription: "Ce système de gestion hôtelière permet de gérer les réservations, les chambres, les clients et la facturation. Il inclut un tableau de bord administratif pour suivre les réservations en cours et l'occupation des chambres. L'interface est intuitive et conçue pour faciliter la gestion quotidienne d'un hôtel. J'ai utilisé Bootstrap pour créer une interface responsive et attrayante.",
-        technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL", "Bootstrap"],
-        images: [
-            "https://via.placeholder.com/800x450/9b59b6/ffffff?text=Hotel+System+1",
-            "https://via.placeholder.com/800x450/34495e/ffffff?text=Hotel+System+2",
-            "https://via.placeholder.com/800x450/f39c12/ffffff?text=Hotel+System+3"
-        ],
-        features: [
-            "Gestion des réservations et des chambres",
-            "Tableau de bord administratif",
-            "Système de facturation intégré",
-            "Gestion des clients et historique",
-            "Rapports d'occupation et de revenus",
-            "Authentification et autorisation"
-        ],
-        results: [
-            "✓ 50+ fonctionnalités implémentées",
-            "✓ Performance optimisée",
-            "✓ Base de données avec 10+ tables"
-        ],
-        liveLink: "#",
-        githubLink: "#"
-    },
-    3: {
-        title: "Portfolio Personnel",
-        category: "Site  Personnel",
-        status: "En cours",
-        difficulty: "Intermédiaire",
-        startDate: "Jul 2024",
-        endDate: "Now",
-        description: "Site portfolio responsive présentant mes compétences et projets.",
-        fullDescription: "Ce portfolio personnel présente mes compétences en développement web et mobile ainsi que mes projets réalisés. J'ai conçu ce site avec un design moderne et responsive, en utilisant HTML, CSS, JavaScript et Bootstrap. Le site inclut des animations fluides, une navigation intuitive et une présentation claire de mes réalisations. C'est mon plateforme pour montrer mon expertise aux employeurs potentiels.",
-        technologies: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Font Awesome"],
-        images: [
-            "https://via.placeholder.com/800x450/1abc9c/ffffff?text=Portfolio+1",
-            "https://via.placeholder.com/800x450/16a085/ffffff?text=Portfolio+2"
-        ],
-        features: [
-            "Design responsive et moderne",
-            "Animations fluides et interactives",
-            "Présentation claire des compétences",
-            "Galerie de projets avec descriptions",
-            "Formulaire de contact fonctionnel",
-            "SEO optimisé",
-            "Performance < 3s"
-        ],
-        results: [
-            "✓ 100/100 Lighthouse Performance",
-            "✓ 8+ sections principales",
-            "✓ Hundreds de visiteurs mensuels"
-        ],
-        liveLink: "#",
-        githubLink: "#"
-    },
-    4: {
-        title: "Application de Gestion de Stock",
-        category: "Application Desktop",
-        status: "Complété",
-        difficulty: "Débutant",
-        startDate: "Feb 2024",
-        endDate: "Mar 2024",
-        description: "Application desktop pour la gestion de stock avec interface graphique.",
-        fullDescription: "Cette application desktop développée en Python avec Tkinter permet aux petites entreprises de gérer leur inventaire. Elle inclut des fonctionnalités d'ajout, de modification et de suppression de produits, ainsi que la génération de rapports. La base de données SQLite assure un stockage local efficace des données. L'interface est intuitive et conviviale.",
-        technologies: ["Python", "Tkinter", "SQLite", "PDF Generation"],
-        images: [
-            "https://via.placeholder.com/800x450/e67e22/ffffff?text=Stock+App+1",
-            "https://via.placeholder.com/800x450/d35400/ffffff?text=Stock+App+2"
-        ],
-        features: [
-            "Gestion complète des produits",
-            "Interface graphique intuitive",
-            "Génération de rapports PDF",
-            "Base de données locale SQLite",
-            "Recherche et filtrage avancés",
-            "Sauvegarde et restauration de données"
-        ],
-        results: [
-            "✓ Réduit le temps de gestion de 50%",
-            "✓ 100+ produits gérés par jour",
-            "✓ Zéro perte de données"
-        ],
-        liveLink: "#",
-        githubLink: "#"
-    }
+const contact = {
+  email: "boukharsaibrahim@gmail.com",
+  phone: "+212 605 328 081",
+  github: "https://github.com/boukharsaibrahim-dev",
+  linkedin: "https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+  whatsapp: "https://wa.me/qr/A6IXHN5WWONQN1",
+  cv: "assets/pdf/cv de ibrahim boukharsa.pdf"
 };
 
-// Animation au défilement
-function isElementInViewport(el) {
-    const rect = el.getBoundingClientRect();
-    return (
-        rect.top >= 0 &&
-        rect.left >= 0 &&
-        rect.bottom <= (window.innerHeight || document.documentElement.clientHeight) &&
-        rect.right <= (window.innerWidth || document.documentElement.clientWidth)
-    );
-}
+const projects = [
+  {
+    id: "smart-marketing-hub",
+    featured: true,
+    name: "Smart Marketing Hub",
+    category: "Final Year Project - Mobile and Web Marketing Management Application",
+    target: "Small and medium-sized businesses",
+    status: "Academic project",
+    cover: "Marketing platform",
+    description: "Cross-platform mobile and web application designed to manage marketing services for small and medium-sized businesses.",
+    details: "Smart Marketing Hub follows Clean Architecture principles and uses Provider for state management. It includes role-based access control for Administrator, Employee and Client profiles.",
+    technologies: ["Flutter", "Firebase", "Provider", "GoRouter", "REST API", "Firebase Authentication", "Cloud Firestore", "Firebase Cloud Messaging", "Clean Architecture"],
+    features: [
+      "Secure account management with Firebase Authentication",
+      "Real-time synchronization using Cloud Firestore",
+      "Push notifications using Firebase Cloud Messaging",
+      "Role-based access control",
+      "Marketing service management",
+      "Dashboard and reporting",
+      "Analytical interfaces",
+      "Responsive mobile and web interface",
+      "Navigation using GoRouter",
+      "REST API integration"
+    ]
+  },
+  {
+    id: "moneymaster",
+    featured: true,
+    name: "MoneyMaster",
+    category: "Mobile Financial Management Application",
+    status: "Academic project",
+    cover: "Finance app",
+    description: "Mobile budget-management application designed to help users monitor expenses and manage personal finances.",
+    details: "MoneyMaster uses a client-server architecture with REST API communication and a MySQL database. The user experience is optimized for Android and iOS.",
+    technologies: ["Flutter", "PHP", "MySQL", "REST API"],
+    features: [
+      "Budget tracking",
+      "Interactive data visualizations",
+      "Expense categorization",
+      "Intelligent real-time alerts",
+      "Client-server architecture",
+      "REST API communication",
+      "MySQL database",
+      "User experience optimized for Android and iOS"
+    ]
+  },
+  {
+    id: "coffee-shop",
+    featured: false,
+    name: "Coffee Shop",
+    category: "Web project",
+    status: "Existing portfolio project",
+    description: "Responsive web project for presenting cafe products and reservation-oriented content.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"]
+  },
+  {
+    id: "hotel-management",
+    featured: false,
+    name: "Hotel Management",
+    category: "Web project",
+    status: "Existing portfolio project",
+    description: "Hotel management web application concept with reservations, rooms, clients and billing workflows.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"]
+  },
+  {
+    id: "stock-management",
+    featured: false,
+    name: "Stock Management Application",
+    category: "Desktop project",
+    status: "Existing portfolio project",
+    description: "Desktop stock management application with a graphical interface and local data storage.",
+    technologies: ["Python", "SQLite"]
+  },
+  {
+    id: "personal-portfolio",
+    featured: false,
+    name: "Personal Portfolio",
+    category: "Portfolio website",
+    status: "Current website",
+    description: "Responsive personal portfolio presenting professional profile, projects and contact options.",
+    technologies: ["HTML5", "CSS3", "JavaScript"]
+  }
+];
 
-function handleScrollAnimation() {
-    const skillItems = document.querySelectorAll('.skill-item');
-    
-    skillItems.forEach(item => {
-        if (isElementInViewport(item)) {
-            item.classList.add('visible');
-            const progressBar = item.querySelector('.skill-progress');
-            const width = progressBar.getAttribute('data-width');
-            progressBar.style.width = width + '%';
-        }
-    });
-}
+const technologies = [
+  ["Flutter", "devicon-flutter-plain colored"],
+  ["Dart", "devicon-dart-plain colored"],
+  ["Kotlin", "devicon-kotlin-plain colored"],
+  ["Java", "devicon-java-plain colored"],
+  ["Firebase", "devicon-firebase-plain colored"],
+  ["PHP", "devicon-php-plain colored"],
+  ["HTML5", "devicon-html5-plain colored"],
+  ["CSS3", "devicon-css3-plain colored"],
+  ["JavaScript", "devicon-javascript-plain colored"],
+  ["MySQL", "devicon-mysql-plain colored"],
+  ["SQLite", "devicon-sqlite-plain colored"],
+  ["Python", "devicon-python-plain colored"],
+  ["C++", "devicon-cplusplus-plain colored"],
+  ["Git", "devicon-git-plain colored"],
+  ["GitHub", "devicon-github-original colored"],
+  ["Figma", "devicon-figma-plain colored"],
+  ["Postman", "devicon-postman-plain colored"],
+  ["Jira", "devicon-jira-plain colored"],
+  ["Android Studio", "devicon-androidstudio-plain colored"],
+  ["VS Code", "devicon-vscode-plain colored"]
+];
 
-// Gestion des modales de projets
-document.addEventListener('DOMContentLoaded', function() {
-    const viewProjectButtons = document.querySelectorAll('.view-project');
-    const projectModalTitle = document.getElementById('projectModalTitle');
-    const projectModalBody = document.getElementById('projectModalBody');
-    
-    viewProjectButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            const projectId = this.getAttribute('data-id');
-            const project = projects[projectId];
-            
-            if (project) {
-                const t = translations[currentLang] || translations.en;
-                projectModalTitle.textContent = project.title;
-                
-                let modalContent = `
-                    <div class="project-header mb-4">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <span class="badge bg-secondary me-2">${project.category}</span>
-                                <span class="badge ${project.status === 'Complété' || project.status === 'Completed' ? 'bg-success' : 'bg-info'} me-2">${project.status}</span>
-                                <span class="badge bg-warning text-dark">${project.difficulty}</span>
-                            </div>
-                        </div>
-                        <small class="text-muted"><i class="far fa-calendar me-1"></i>${project.startDate} - ${project.endDate}</small>
-                    </div>
+const certifications = [
+  ["Web Development", "Udemy", "Web development"],
+  ["Algorithms - Level 1", "Programming Advices", "Algorithms"],
+  ["Algorithms - Level 2", "Programming Advices", "Algorithms"],
+  ["Algorithms - Level 3", "Programming Advices", "Algorithms"],
+  ["C++ - Level 1", "Programming Advices", "Programming"],
+  ["C++ - Level 2", "Programming Advices", "Programming"]
+];
 
-                    <img src="${project.images[0]}" alt="${project.title}" class="modal-project-img">
-                    
-                    <h5 class="mt-4">${t['modal.description']}</h5>
-                    <p>${project.fullDescription}</p>
-                    
-                    <h5>${t['modal.results']}</h5>
-                    <ul class="results-list">
-                `;
-                
-                if (project.results) {
-                    project.results.forEach(result => {
-                        modalContent += `<li class="mb-2"><i class="fas fa-star text-warning me-2"></i>${result}</li>`;
-                    });
-                }
-                
-                modalContent += `</ul>`;
-                
-                modalContent += `
-                    <h5 class="mt-4">${t['modal.features']}</h5>
-                    <ul>
-                `;
-                
-                project.features.forEach(feature => {
-                    modalContent += `<li><i class="fas fa-check text-success me-2"></i>${feature}</li>`;
-                });
-                
-                modalContent += `</ul>`;
-                
-                modalContent += `
-                    <h5 class="mt-4">${t['modal.technologies']}</h5>
-                    <div class="mb-4">
-                `;
-                
-                project.technologies.forEach(tech => {
-                    modalContent += `<span class="badge bg-primary me-2 mb-2">${tech}</span>`;
-                });
-                
-                modalContent += `</div>`;
-                
-                if (project.images.length > 1) {
-                    modalContent += `<h5>${t['modal.gallery']}</h5><div class="project-gallery">`;
-                    
-                    project.images.forEach((img, index) => {
-                        if (index > 0) {
-                            modalContent += `<img src="${img}" alt="Projet ${project.title} ${index}" class="gallery-thumb">`;
-                        }
-                    });
-                    
-                    modalContent += `</div>`;
-                }
-                
-                if (project.liveLink || project.githubLink) {
-                    modalContent += `<h5 class="mt-4">🔗 Accès</h5><div class="mb-3">`;
-                    
-                    if (project.liveLink && project.liveLink !== "#") {
-                        modalContent += `<a href="${project.liveLink}" target="_blank" class="btn btn-sm btn-outline-primary me-2"><i class="fas fa-external-link-alt me-1"></i>Voir en Direct</a>`;
-                    } else {
-                        modalContent += `<button class="btn btn-sm btn-outline-secondary me-2" disabled><i class="fas fa-lock me-1"></i>Code Privé</button>`;
-                    }
-                    
-                    if (project.githubLink && project.githubLink !== "#") {
-                        modalContent += `<a href="${project.githubLink}" target="_blank" class="btn btn-sm btn-outline-dark"><i class="fab fa-github me-1"></i>Code Source</a>`;
-                    }
-                    
-                    modalContent += `</div>`;
-                }
-                
-                projectModalBody.innerHTML = modalContent;
-            }
-        });
-    });
-    
-    // Animation des éléments au chargement
-    const portfolioItems = document.querySelectorAll('.portfolio-item');
-    portfolioItems.forEach((item, index) => {
-        setTimeout(() => {
-            item.classList.add('visible');
-        }, index * 200);
-    });
-    
-    // Animation des compteurs de stats
-    function animateCounters() {
-        const counters = document.querySelectorAll('.counter');
-        const speed = 100; // Moins c'est rapide, plus ça compte vite
-        
-        counters.forEach(counter => {
-            const updateCount = () => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                const increment = target / speed;
-                
-                if (count < target) {
-                    counter.innerText = Math.ceil(count + increment);
-                    setTimeout(updateCount, 50);
-                } else {
-                    counter.innerText = target;
-                }
-            };
-            
-            updateCount();
-        });
-    }
-    
-    // Déclencher l'animation au scroll ou au load
-    const statsSection = document.getElementById('stats');
-    if (statsSection) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
-                    entry.target.classList.add('counted');
-                    animateCounters();
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-        
-        observer.observe(statsSection);
-    }
-    
-    // Gestion du formulaire de contact
-    const contactForm = document.getElementById('contactForm');
-    const formMessage = document.getElementById('formMessage');
-    
-    if (contactForm) {
-        // Le formulaire utilise FormSubmit.co qui gère l'envoi
-        // Pas besoin de validation personnalisée supplémentaire
-        // FormSubmit.co enverra automatiquement à boukharsaibrahim@gmail.com
-    }
-    
-    // Écouteur de défilement pour les animations
-    window.addEventListener('scroll', handleScrollAnimation);
-    window.addEventListener('load', handleScrollAnimation);
-    
-    // Animation de la barre de navigation au défilement
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-    }
-    
+const translations = {
+  en: {
+    "nav.home": "Home",
+    "nav.about": "About",
+    "nav.experience": "Experience",
+    "nav.projects": "Projects",
+    "nav.technologies": "Technologies",
+    "nav.education": "Education",
+    "nav.contact": "Contact",
+    "nav.cv": "Download CV",
+    "hero.badge": "Available for Junior Mobile & Web Developer opportunities",
+    "hero.greeting": "Hello, I'm",
+    "hero.role": "Mobile Application Developer",
+    "hero.subrole": "Junior Mobile & Web Developer",
+    "hero.description": "I build performant and user-friendly cross-platform applications using Flutter, Firebase, clean architecture and modern web technologies.",
+    "hero.projects": "View My Projects",
+    "hero.cv": "Download My CV",
+    "hero.contact": "Contact Me",
+    "hero.focus": "Main focus",
+    "about.label": "ABOUT ME",
+    "about.title": "Building useful and scalable digital experiences",
+    "about.description": "A focused profile of my development approach, strengths and technical direction.",
+    "about.p1": "I am a Junior Mobile & Web Developer with practical experience in developing performance-oriented cross-platform applications, clean architecture and user-centered interfaces.",
+    "about.p2": "I have solid knowledge of mobile development using Flutter, Dart, Java and Kotlin, as well as real-time applications with multiple user roles.",
+    "about.p3": "I am rigorous, autonomous, results-oriented and motivated to join a dynamic technical team where I can contribute to impactful digital products and continue improving my skills.",
+    "experience.label": "EXPERIENCE",
+    "experience.title": "Professional Experience",
+    "experience.description": "Practical work in mobile development, teamwork and delivery inside a professional environment.",
+    "experience.context": "Contributed to client mobile applications in a real professional environment, collaborating with a technical team using Agile methodology.",
+    "projects.label": "PROJECTS",
+    "projects.title": "Featured Projects",
+    "projects.description": "Selected applications and digital products built with a focus on usability, structure and real workflows.",
+    "projects.other": "Other Projects",
+    "tech.label": "MY TECH STACK",
+    "tech.title": "Technologies I Use",
+    "tech.description": "Technologies, frameworks and tools I use to build modern mobile and web applications.",
+    "education.label": "EDUCATION",
+    "education.title": "Education and Training",
+    "education.description": "My academic journey and professional training in digital development, mobile applications and entrepreneurship.",
+    "cert.label": "CERTIFICATIONS",
+    "cert.title": "Certifications and Continuous Learning",
+    "cert.description": "Continuous learning milestones that strengthen my programming and web development foundation.",
+    "contact.label": "CONTACT",
+    "contact.title": "Let's build something useful together",
+    "contact.description": "I am open to Junior Mobile Developer, Junior Web Developer, Flutter Developer and collaborative project opportunities.",
+    "form.name": "Full name",
+    "form.email": "Email Address",
+    "form.subject": "Subject",
+    "form.message": "Message",
+    "form.submit": "Send message",
+    "footer.top": "Back to top"
+  },
+  fr: {
+    "nav.home": "Accueil",
+    "nav.about": "A propos",
+    "nav.experience": "Experience",
+    "nav.projects": "Projets",
+    "nav.technologies": "Technologies",
+    "nav.education": "Formation",
+    "nav.contact": "Contact",
+    "nav.cv": "Telecharger CV",
+    "hero.badge": "Disponible pour des opportunites Junior Mobile & Web Developer",
+    "hero.greeting": "Bonjour, je suis",
+    "hero.role": "Developpeur d'applications mobiles",
+    "hero.subrole": "Junior Mobile & Web Developer",
+    "hero.description": "Je cree des applications multiplateformes performantes et agreables a utiliser avec Flutter, Firebase, clean architecture et des technologies web modernes.",
+    "hero.projects": "Voir mes projets",
+    "hero.cv": "Telecharger mon CV",
+    "hero.contact": "Me contacter",
+    "hero.focus": "Objectif principal",
+    "about.label": "A PROPOS",
+    "about.title": "Construire des experiences digitales utiles et evolutives",
+    "about.description": "Un apercu clair de mon approche de developpement, de mes points forts et de ma direction technique.",
+    "about.p1": "Je suis Junior Mobile & Web Developer avec une experience pratique dans le developpement d'applications multiplateformes orientees performance, clean architecture et interfaces centrees utilisateur.",
+    "about.p2": "J'ai de solides connaissances en developpement mobile avec Flutter, Dart, Java et Kotlin, ainsi qu'en applications temps reel avec plusieurs roles utilisateur.",
+    "about.p3": "Je suis rigoureux, autonome, oriente resultats et motive a rejoindre une equipe technique dynamique ou je peux contribuer a des produits digitaux utiles et continuer a progresser.",
+    "experience.label": "EXPERIENCE",
+    "experience.title": "Experience professionnelle",
+    "experience.description": "Experience pratique en developpement mobile, travail d'equipe et livraison dans un environnement professionnel.",
+    "experience.context": "Contribution a des applications mobiles clients dans un environnement professionnel reel, en collaboration avec une equipe technique selon une methodologie Agile.",
+    "projects.label": "PROJETS",
+    "projects.title": "Projets principaux",
+    "projects.description": "Applications et produits digitaux selectionnes, construits avec une attention particuliere a l'utilisabilite et aux vrais workflows.",
+    "projects.other": "Autres projets",
+    "tech.label": "STACK TECHNIQUE",
+    "tech.title": "Technologies utilisees",
+    "tech.description": "Technologies, frameworks et outils que j'utilise pour construire des applications mobiles et web modernes.",
+    "education.label": "FORMATION",
+    "education.title": "Education et formation",
+    "education.description": "Mon parcours academique et ma formation professionnelle en developpement digital, applications mobiles et entrepreneuriat.",
+    "cert.label": "CERTIFICATIONS",
+    "cert.title": "Certifications et apprentissage continu",
+    "cert.description": "Etapes d'apprentissage continu qui renforcent mes bases en programmation et developpement web.",
+    "contact.label": "CONTACT",
+    "contact.title": "Construisons quelque chose d'utile ensemble",
+    "contact.description": "Je suis ouvert aux opportunites Junior Mobile Developer, Junior Web Developer, Flutter Developer et aux projets collaboratifs.",
+    "form.name": "Nom complet",
+    "form.email": "Adresse email",
+    "form.subject": "Sujet",
+    "form.message": "Message",
+    "form.submit": "Envoyer le message",
+    "footer.top": "Retour en haut"
+  }
+};
 
+document.addEventListener("DOMContentLoaded", () => {
+  initSplash();
+  initTheme();
+  initLanguage();
+  initSectionHeaders();
+  initNavigation();
+  initReveal();
+  renderProjects();
+  renderTechnologies();
+  renderEducationTimeline();
+  initReveal();
+  renderCertifications();
+  initTechnologyDrag();
+  initContactForm();
 });
 
-// Theme & Language Handling
-(function() {
-    const themeToggle = document.getElementById('themeToggle');
-    const langSelect = document.getElementById('langSelect');
-    let currentLang = 'en'; // track current language for dynamic content
+function initSplash() {
+  const splash = document.getElementById("splashScreen");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const translations = {
-        fr: {
-            "nav.home": "Accueil",
-            "nav.about": "À propos",
-            "nav.portfolio": "Portfolio",
-            "nav.skills": "Compétences",
-            "nav.stats": "Stats",
-            "nav.contact": "Contact",
-            "section.about.title": "À propos de moi",
-            "hero.tagline": "Développeur Web & Mobile passionné, créant des solutions innovantes avec les technologies modernes",
-            "hero.projects": "Voir mes projets",
-            "cta.downloadCv": "Télécharger mon CV",
-            "section.stats.title": "Mon Impact & Réalisations",
-            "stats.subtitle": "Des chiffres qui parlent de mon expertise",
-            "stats.card1.title": "Projets Complétés",
-            "stats.card1.desc": "Applications web, desktop et sites responsives",
-            "stats.card2.title": "Technologies Maîtrisées",
-            "stats.card2.desc": "Front-end, back-end et outils modernes",
-            "stats.card3.title": "Performance Code",
-            "stats.card3.desc": "Optimisation et bonnes pratiques",
-            "stats.card4.title": "Support & Disponibilité",
-            "stats.card4.desc": "Toujours prêt pour de nouveaux défis",
-            "about.whoami": "Qui suis-je ?",
-            "about.p1": "Je suis Ibrahim Boukharsa, un développeur web et mobile passionné par la création d'applications et de sites web performants. Bien que je n'aie pas encore d'expérience professionnelle, j'ai développé plusieurs projets personnels qui démontrent mes compétences et ma passion pour le développement.",
-            "about.p2": "Je suis constamment à la recherche de nouveaux défis et d'opportunités d'apprentissage pour améliorer mes compétences et rester à jour avec les dernières tendances technologiques.",
-            "contact.send": "Envoyez-moi un Message",
-            "section.contact.title": "Commençons à Travailler Ensemble",
-            "contact.name": "Votre nom",
-            "contact.email": "Votre email",
-            "contact.subject": "Sujet / Type d'opportunité",
-            "contact.message": "Votre message...",
-            "project.viewDetails": "Voir Détails",
-            "modal.title": "Détails du Projet",
-            "modal.description": "📝 Description",
-            "modal.results": "✨ Résultats & Impact",
-            "modal.features": "⚙️ Fonctionnalités",
-            "modal.technologies": "🛠️ Technologies utilisées",
-            "modal.gallery": "📸 Galerie du projet",
-            "cta.cvHeading": "Télécharger mon CV",
-            "cta.cvDesc": "Consulte mon CV complet pour une vue d'ensemble de mes compétences et expériences.",
-            "cta.portfolioHeading": "Voir mes Projets",
-            "cta.portfolioDesc": "Explore mon portefeuille de projets web et applications complètes.",
-            "cta.goPortfolio": "Aller au Portfolio",
-            "footer.text": "© 2026 Ibrahim Boukharsa. Tous droits réservés."
-        },
-        en: {
-            "nav.home": "Home",
-            "nav.about": "About",
-            "nav.portfolio": "Portfolio",
-            "nav.skills": "Skills",
-            "nav.stats": "Stats",
-            "nav.contact": "Contact",
-            "section.about.title": "About Me",
-            "hero.tagline": "Passionate Web & Mobile developer building innovative solutions with modern technologies",
-            "hero.projects": "See my projects",
-            "cta.downloadCv": "Download my CV",
-            "section.stats.title": "My Impact & Achievements",
-            "stats.subtitle": "Numbers that speak to my expertise",
-            "stats.card1.title": "Projects Completed",
-            "stats.card1.desc": "Web apps, desktop apps and responsive sites",
-            "stats.card2.title": "Technologies Mastered",
-            "stats.card2.desc": "Front‑end, back‑end and modern tools",
-            "stats.card3.title": "Code Performance",
-            "stats.card3.desc": "Optimization and best practices",
-            "stats.card4.title": "Support & Availability",
-            "stats.card4.desc": "Always ready for new challenges",
-            "about.whoami": "Who am I?",
-            "about.p1": "I'm Ibrahim Boukharsa, a passionate web and mobile developer building performant applications and websites. Although I don't yet have professional experience, I have developed several personal projects that demonstrate my skills and enthusiasm for development.",
-            "about.p2": "I'm constantly seeking new challenges and learning opportunities to improve my skills and stay up to date with the latest tech trends.",
-            "contact.send": "Send me a Message",
-            "section.contact.title": "Let's Work Together",
-            "contact.name": "Your name",
-            "contact.email": "Your email",
-            "contact.subject": "Subject / Opportunity type",
-            "contact.message": "Your message...",
-            "project.viewDetails": "View Details",
-            "modal.title": "Project Details",
-            "modal.description": "📝 Description",
-            "modal.results": "✨ Results & Impact",
-            "modal.features": "⚙️ Features",
-            "modal.technologies": "🛠️ Technologies used",
-            "modal.gallery": "📸 Project Gallery",
-            "cta.cvHeading": "Download my CV",
-            "cta.cvDesc": "Check my full CV for an overview of my skills and experience.",
-            "cta.portfolioHeading": "See my Projects",
-            "cta.portfolioDesc": "Explore my portfolio of web projects and complete applications.",
-            "cta.goPortfolio": "Go to Portfolio",
-            "footer.text": "© 2026 Ibrahim Boukharsa. All rights reserved."
-        }
-    };
+  if (!splash || reduceMotion || sessionStorage.getItem("ibSplashSeen") === "true") {
+    document.body.classList.add("splash-done");
+    splash?.classList.add("hidden");
+    return;
+  }
 
-    function applyLanguage(lang) {
-        currentLang = lang;
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[lang] && translations[lang][key]) {
-                // inputs and textareas should use placeholder
-                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                    el.placeholder = translations[lang][key];
-                } else {
-                    el.innerText = translations[lang][key];
-                }
-            }
-        });
-        localStorage.setItem('lang', lang);
-    }
+  document.body.classList.add("splash-active");
+  sessionStorage.setItem("ibSplashSeen", "true");
 
-    function initLanguage() {
-        const saved = localStorage.getItem('lang') || (navigator.language.startsWith('en') ? 'en' : 'fr');
-        langSelect.value = saved;
-        applyLanguage(saved);
-    }
-
-    function toggleTheme() {
-        const current = document.documentElement.getAttribute('data-theme');
-        const next = current === 'dark' ? '' : 'dark';
-        if (next) document.documentElement.setAttribute('data-theme', next);
-        else document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('theme', next);
-        if (themeToggle) themeToggle.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    }
-
-    function initTheme() {
-        const saved = localStorage.getItem('theme');
-        if (saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
-        if (themeToggle) themeToggle.innerHTML = saved === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-    }
-
-    if (themeToggle) {
-        themeToggle.addEventListener('click', toggleTheme);
-    }
-    if (langSelect) {
-        langSelect.addEventListener('change', e => applyLanguage(e.target.value));
-    }
-
-    initTheme();
-    initLanguage();
-})();
-
-// Smooth scroll pour les liens de navigation
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href !== '#' && document.querySelector(href)) {
-            e.preventDefault();
-            document.querySelector(href).scrollIntoView({
-                behavior: 'smooth'
-            });
-        }
-    });
-});
-
-// Fonction utilitaire pour vérifier la visibilité des éléments
-function observeElements() {
-    const observerOptions = {
-        threshold: 0.12,
-        rootMargin: '0px 0px -80px 0px'
-    };
-
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                // Ne pas ajouter visible aux éléments des sections about et portfolio
-                if (!entry.target.closest('#about') && !entry.target.closest('#portfolio')) {
-                    entry.target.classList.add('visible');
-                }
-            }
-        });
-    }, observerOptions);
-
-    // Observer skill items avec animations pour skills section uniquement
-    const skillItems = document.querySelectorAll('#skills .skill-item');
-    skillItems.forEach(element => {
-        observer.observe(element);
-    });
-    
-    // Observer autres éléments animés SAUF dans about et portfolio
-    const animatedElements = document.querySelectorAll('.animate-on-scroll, .feature-icon, .hero-content, .profile-img, .section-title');
-    animatedElements.forEach(element => {
-        if (!element.closest('#about') && !element.closest('#portfolio')) {
-            observer.observe(element);
-        }
-    });
+  window.setTimeout(() => {
+    splash.classList.add("hidden");
+    document.body.classList.remove("splash-active");
+    document.body.classList.add("splash-done");
+  }, 1850);
 }
 
-// Initialiser l'observateur
-if ('IntersectionObserver' in window) {
-    observeElements();
+function initTheme() {
+  const toggle = document.getElementById("themeToggle");
+  const saved = localStorage.getItem("theme") || "dark";
+  applyTheme(saved);
+  toggle?.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    localStorage.setItem("theme", next);
+  });
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const toggle = document.getElementById("themeToggle");
+  if (!toggle) return;
+  const isDark = theme === "dark";
+  toggle.innerHTML = `<i class="fa-solid ${isDark ? "fa-sun" : "fa-moon"}" aria-hidden="true"></i>`;
+  toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+}
+
+function initLanguage() {
+  const select = document.getElementById("languageSelect");
+  const saved = localStorage.getItem("language") || "en";
+  if (select) select.value = saved;
+  applyLanguage(saved);
+  select?.addEventListener("change", (event) => {
+    applyLanguage(event.target.value);
+    localStorage.setItem("language", event.target.value);
+  });
+}
+
+function applyLanguage(language) {
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    const value = translations[language]?.[key] || translations.en[key];
+    if (value) element.textContent = value;
+  });
+}
+
+function initNavigation() {
+  const header = document.getElementById("siteHeader");
+  const menuButton = document.getElementById("menuButton");
+  const navPanel = document.getElementById("navPanel");
+  const links = [...document.querySelectorAll(".nav-link")];
+  const sections = [...document.querySelectorAll("[data-section]")];
+
+  const syncHeader = () => header?.classList.toggle("scrolled", window.scrollY > 12);
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+
+  menuButton?.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") === "true";
+    menuButton.setAttribute("aria-expanded", String(!open));
+    navPanel?.classList.toggle("open", !open);
+    header?.classList.toggle("menu-active", !open);
+    document.body.classList.toggle("menu-open", !open);
+  });
+
+  links.forEach((link) => {
+    link.addEventListener("click", () => {
+      menuButton?.setAttribute("aria-expanded", "false");
+      navPanel?.classList.remove("open");
+      header?.classList.remove("menu-active");
+      document.body.classList.remove("menu-open");
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      links.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 });
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((item) => item.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -70px 0px" });
+
+  items.forEach((item) => observer.observe(item));
+}
+
+function renderProjects() {
+  const featuredRoot = document.getElementById("featuredProjects");
+  const otherRoot = document.getElementById("otherProjects");
+  if (!featuredRoot || !otherRoot) return;
+
+  featuredRoot.innerHTML = projects.filter((project) => project.featured).map((project) => `
+    <article class="project-card reveal">
+      <div class="project-media" data-cover="${escapeHtml(project.cover)}" role="img" aria-label="${escapeHtml(project.name)} cover visual"></div>
+      <div class="project-body">
+        <p class="project-category">${escapeHtml(project.category)}</p>
+        <h3>${escapeHtml(project.name)}</h3>
+        <p>${escapeHtml(project.description)}</p>
+        <div class="project-tags">${project.technologies.slice(0, 4).map(tag).join("")}</div>
+        <p class="project-status">Status: ${escapeHtml(project.status)}</p>
+        <div class="project-actions">
+          <button class="button button-secondary" type="button" data-project="${project.id}">View details</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  otherRoot.innerHTML = projects.filter((project) => !project.featured).map((project) => `
+    <article class="other-card">
+      <p class="project-category">${escapeHtml(project.category)}</p>
+      <h3>${escapeHtml(project.name)}</h3>
+      <p>${escapeHtml(project.description)}</p>
+      <div class="project-tags">${project.technologies.slice(0, 4).map(tag).join("")}</div>
+      <p class="project-status">Status: ${escapeHtml(project.status)}</p>
+    </article>
+  `).join("");
+
+  featuredRoot.querySelectorAll("[data-project]").forEach((button) => {
+    button.addEventListener("click", () => openProjectDialog(button.dataset.project));
+  });
+
+  initReveal();
+}
+
+function openProjectDialog(projectId) {
+  const project = projects.find((item) => item.id === projectId);
+  const dialog = document.getElementById("projectDialog");
+  const content = document.getElementById("projectDialogContent");
+  if (!project || !dialog || !content) return;
+
+  content.innerHTML = `
+    <p class="project-category">${escapeHtml(project.category)}</p>
+    <h2 id="projectDialogTitle">${escapeHtml(project.name)}</h2>
+    <div class="project-media dialog-cover" data-cover="${escapeHtml(project.cover)}" role="img" aria-label="${escapeHtml(project.name)} cover visual"></div>
+    <p>${escapeHtml(project.details || project.description)}</p>
+    ${project.target ? `<p><strong>Target:</strong> ${escapeHtml(project.target)}</p>` : ""}
+    <div class="dialog-section">
+      <h4>Key features</h4>
+      <ul class="check-list">${project.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join("")}</ul>
+    </div>
+    <div class="dialog-section">
+      <h4>Technologies</h4>
+      <div class="tag-row">${project.technologies.map(tag).join("")}</div>
+    </div>
+  `;
+
+  dialog.showModal();
+}
+
+document.getElementById("dialogClose")?.addEventListener("click", () => {
+  document.getElementById("projectDialog")?.close();
+});
+
+function renderTechnologies() {
+  const root = document.getElementById("technologyTrack");
+  if (!root) return;
+  const cards = technologies.map(([name, icon]) => `
+    <article class="tech-card" aria-label="${escapeHtml(name)}">
+      <i class="${icon}" aria-hidden="true"></i>
+      <span>${escapeHtml(name)}</span>
+    </article>
+  `).join("");
+  root.innerHTML = cards + cards;
+}
+
+function initTechnologyDrag() {
+  const shell = document.querySelector(".marquee-shell");
+  const track = document.getElementById("technologyTrack");
+  if (!shell || !track) return;
+
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+
+  shell.addEventListener("pointerdown", (event) => {
+    isDragging = true;
+    startX = event.clientX;
+    startScrollLeft = shell.scrollLeft;
+    shell.classList.add("dragging");
+    track.style.animationPlayState = "paused";
+    shell.setPointerCapture?.(event.pointerId);
+  });
+
+  shell.addEventListener("pointermove", (event) => {
+    if (!isDragging) return;
+    event.preventDefault();
+    shell.scrollLeft = startScrollLeft - (event.clientX - startX);
+  });
+
+  const stopDragging = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    shell.classList.remove("dragging");
+    track.style.animationPlayState = "";
+  };
+
+  shell.addEventListener("pointerup", stopDragging);
+  shell.addEventListener("pointercancel", stopDragging);
+  shell.addEventListener("pointerleave", stopDragging);
+}
+
+function renderCertifications() {
+  const root = document.getElementById("certificationGrid");
+  if (!root) return;
+  root.innerHTML = certifications.map(([name, issuer, category]) => `
+    <article class="cert-card reveal">
+      <p class="issuer">${escapeHtml(issuer)}</p>
+      <h3>${escapeHtml(name)}</h3>
+      <p>${escapeHtml(category)}</p>
+    </article>
+  `).join("");
+  initReveal();
+}
+
+function tag(value) {
+  return `<span class="project-tag">${escapeHtml(value)}</span>`;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
 }

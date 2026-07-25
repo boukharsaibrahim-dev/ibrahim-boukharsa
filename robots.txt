@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://boukharsaibrahim-dev.github.io/ibrahim-boukharsa/sitemap.xml
