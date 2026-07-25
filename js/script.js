@@ -1,4 +1,5 @@
 import { initContactForm } from "./components/contact-form.js";
+import { initCertificationMarquee } from "./components/certification-marquee.js";
 import { renderEducationTimeline } from "./components/education-timeline.js";
 import { initSectionHeaders } from "./components/section-header.js";
 
@@ -118,15 +119,6 @@ const technologies = [
   ["VS Code", "devicon-vscode-plain colored"]
 ];
 
-const certifications = [
-  ["Web Development", "Udemy", "Web development"],
-  ["Algorithms - Level 1", "Programming Advices", "Algorithms"],
-  ["Algorithms - Level 2", "Programming Advices", "Algorithms"],
-  ["Algorithms - Level 3", "Programming Advices", "Algorithms"],
-  ["C++ - Level 1", "Programming Advices", "Programming"],
-  ["C++ - Level 2", "Programming Advices", "Programming"]
-];
-
 const translations = {
   en: {
     "nav.home": "Home",
@@ -167,8 +159,10 @@ const translations = {
     "education.title": "Education and Training",
     "education.description": "My academic journey and professional training in digital development, mobile applications and entrepreneurship.",
     "cert.label": "CERTIFICATIONS",
-    "cert.title": "Certifications and Continuous Learning",
-    "cert.description": "Continuous learning milestones that strengthen my programming and web development foundation.",
+    "cert.title": "Certifications et apprentissage continu",
+    "cert.description": "Une selection de mes certifications en developpement, algorithmique et programmation.",
+    "cert.viewCertificate": "View certificate",
+    "cert.viewCredential": "View credential",
     "contact.label": "CONTACT",
     "contact.title": "Let's build something useful together",
     "contact.description": "I am open to Junior Mobile Developer, Junior Web Developer, Flutter Developer and collaborative project opportunities.",
@@ -219,7 +213,9 @@ const translations = {
     "education.description": "Mon parcours academique et ma formation professionnelle en developpement digital, applications mobiles et entrepreneuriat.",
     "cert.label": "CERTIFICATIONS",
     "cert.title": "Certifications et apprentissage continu",
-    "cert.description": "Etapes d'apprentissage continu qui renforcent mes bases en programmation et developpement web.",
+    "cert.description": "Une selection de mes certifications en developpement, algorithmique et programmation.",
+    "cert.viewCertificate": "Voir le certificat",
+    "cert.viewCredential": "Voir le credential",
     "contact.label": "CONTACT",
     "contact.title": "Construisons quelque chose d'utile ensemble",
     "contact.description": "Je suis ouvert aux opportunites Junior Mobile Developer, Junior Web Developer, Flutter Developer et aux projets collaboratifs.",
@@ -233,8 +229,8 @@ const translations = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  initSplash();
   initTheme();
+  initSplash();
   initLanguage();
   initSectionHeaders();
   initNavigation();
@@ -243,7 +239,8 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTechnologies();
   renderEducationTimeline();
   initReveal();
-  renderCertifications();
+  initCertificationMarquee();
+  applyLanguage(localStorage.getItem("language") || "en");
   initTechnologyDrag();
   initContactForm();
 });
@@ -251,21 +248,21 @@ document.addEventListener("DOMContentLoaded", () => {
 function initSplash() {
   const splash = document.getElementById("splashScreen");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const splashDuration = 5000;
 
-  if (!splash || reduceMotion || sessionStorage.getItem("ibSplashSeen") === "true") {
+  if (!splash || reduceMotion) {
     document.body.classList.add("splash-done");
     splash?.classList.add("hidden");
     return;
   }
 
   document.body.classList.add("splash-active");
-  sessionStorage.setItem("ibSplashSeen", "true");
 
   window.setTimeout(() => {
     splash.classList.add("hidden");
     document.body.classList.remove("splash-active");
     document.body.classList.add("splash-done");
-  }, 1850);
+  }, splashDuration);
 }
 
 function initTheme() {
@@ -480,19 +477,6 @@ function initTechnologyDrag() {
   shell.addEventListener("pointerup", stopDragging);
   shell.addEventListener("pointercancel", stopDragging);
   shell.addEventListener("pointerleave", stopDragging);
-}
-
-function renderCertifications() {
-  const root = document.getElementById("certificationGrid");
-  if (!root) return;
-  root.innerHTML = certifications.map(([name, issuer, category]) => `
-    <article class="cert-card reveal">
-      <p class="issuer">${escapeHtml(issuer)}</p>
-      <h3>${escapeHtml(name)}</h3>
-      <p>${escapeHtml(category)}</p>
-    </article>
-  `).join("");
-  initReveal();
 }
 
 function tag(value) {

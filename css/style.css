@@ -178,48 +178,34 @@ select {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-height: 44px;
   font-weight: 700;
   letter-spacing: 0;
 }
 
-.brand-mark,
-.developer-mark {
-  display: inline-grid;
-  place-items: center;
-  min-width: 44px;
-  height: 36px;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, rgba(79, 124, 255, 0.16), rgba(118, 87, 246, 0.12));
-  color: var(--text-primary);
-  font-family: Manrope, Inter, sans-serif;
-  font-weight: 700;
+.brand-logo {
+  width: 86px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 0 16px rgba(79, 124, 255, 0.18));
 }
 
-.brand-text {
-  white-space: nowrap;
+.logo-light {
+  display: none;
+}
+
+[data-theme="light"] .logo-dark {
+  display: none;
+}
+
+[data-theme="light"] .logo-light {
+  display: block;
 }
 
 .site-header .brand {
-  gap: 10px;
   min-height: 44px;
   flex: 0 0 auto;
-}
-
-.site-header .brand-mark {
-  min-width: 44px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-}
-
-.site-header .brand-text {
-  color: var(--text-primary);
-  font-family: Manrope, Inter, sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
 }
 
 .nav-panel {
@@ -351,8 +337,36 @@ select {
   z-index: 300;
   display: grid;
   place-items: center;
-  background: #070b14;
-  transition: opacity 480ms var(--ease), transform 480ms var(--ease), visibility 480ms var(--ease);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(79, 124, 255, 0.18), transparent 32%),
+    radial-gradient(circle at 38% 58%, rgba(118, 87, 246, 0.14), transparent 26%),
+    linear-gradient(135deg, #050814 0%, #090f1f 52%, #060912 100%);
+  transition: opacity 620ms var(--ease), transform 620ms var(--ease), visibility 620ms var(--ease);
+}
+
+.splash-screen::before,
+.splash-screen::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+}
+
+.splash-screen::before {
+  background:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 78px 78px;
+  mask-image: radial-gradient(circle at center, #000, transparent 64%);
+  animation: splashGridDrift 5s linear both;
+}
+
+.splash-screen::after {
+  background: conic-gradient(from 180deg, transparent, rgba(79, 124, 255, 0.16), transparent, rgba(118, 87, 246, 0.12), transparent);
+  filter: blur(38px);
+  opacity: 0.65;
+  animation: splashAura 5s linear both;
 }
 
 .splash-screen.hidden {
@@ -363,47 +377,86 @@ select {
 }
 
 .splash-card {
-  width: min(420px, calc(100% - 40px));
+  position: relative;
+  z-index: 1;
+  width: min(480px, calc(100% - 40px));
   display: grid;
   justify-items: center;
-  gap: 10px;
+  gap: 12px;
+  padding: clamp(30px, 5vw, 46px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 28px;
+  background: rgba(7, 11, 20, 0.44);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.34);
+  backdrop-filter: blur(18px);
   text-align: center;
   color: #f8fafc;
 }
 
-.splash-card .developer-mark {
-  width: 64px;
-  height: 52px;
-  border-color: rgba(148, 163, 184, 0.22);
-  animation: splashIn 620ms var(--ease) both;
+.splash-logo-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(250px, 62vw);
+  aspect-ratio: 1;
 }
 
-.splash-name {
-  margin: 6px 0 0;
-  font-family: Manrope, Inter, sans-serif;
-  font-size: 1.45rem;
-  font-weight: 700;
-  animation: fadeUp 620ms 120ms var(--ease) both;
+.splash-ring {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgba(79, 124, 255, 0.32);
+  border-top-color: rgba(248, 250, 252, 0.72);
+  border-radius: 50%;
+  box-shadow: inset 0 0 28px rgba(79, 124, 255, 0.08), 0 0 28px rgba(79, 124, 255, 0.14);
+  animation: splashSpin 5s linear infinite;
+}
+
+.splash-ring.secondary {
+  inset: 36px;
+  border-color: rgba(118, 87, 246, 0.24);
+  border-bottom-color: rgba(79, 124, 255, 0.66);
+  animation-direction: reverse;
+  animation-duration: 6.5s;
+}
+
+.splash-logo {
+  position: relative;
+  z-index: 1;
+  width: min(190px, 48vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 28px rgba(79, 124, 255, 0.32));
+  animation: splashLogoIn 760ms 160ms var(--ease) both, splashLogoPulse 2.5s 900ms ease-in-out infinite;
 }
 
 .splash-role,
-.splash-stack {
+.splash-caption,
+.splash-loading {
   margin: 0;
-  color: #a7b0c0;
-  animation: fadeUp 620ms 220ms var(--ease) both;
+  animation: fadeUp 620ms 420ms var(--ease) both;
 }
 
-.splash-stack {
+.splash-role {
+  color: #f8fafc;
+  font-family: Manrope, Inter, sans-serif;
+  font-size: clamp(1rem, 2.8vw, 1.18rem);
+  font-weight: 700;
+}
+
+.splash-caption,
+.splash-loading {
+  color: #a7b0c0;
   font-size: 0.9rem;
 }
 
 .splash-progress {
-  width: min(260px, 70vw);
+  width: min(300px, 70vw);
   height: 3px;
-  margin-top: 18px;
+  margin-top: 12px;
   border-radius: 99px;
   overflow: hidden;
   background: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 0 20px rgba(79, 124, 255, 0.12);
 }
 
 .splash-progress::after {
@@ -414,7 +467,15 @@ select {
   border-radius: inherit;
   background: var(--gradient-primary);
   transform-origin: left;
-  animation: loadLine 1.65s var(--ease) forwards;
+  animation: loadLine 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-loading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation-delay: 620ms;
 }
 
 .hero {
@@ -685,8 +746,7 @@ h1 {
 .timeline-card,
 .project-card,
 .other-card,
-.tech-card,
-.cert-card {
+.tech-card {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, color-mix(in srgb, var(--surface-primary) 95%, transparent), var(--surface-secondary));
@@ -888,15 +948,13 @@ dd {
   margin-bottom: 18px;
 }
 
-.other-project-grid,
-.cert-grid {
+.other-project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
-.other-card,
-.cert-card {
+.other-card {
   padding: 22px;
 }
 
@@ -969,22 +1027,6 @@ dd {
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.2;
-}
-
-.cert-card .issuer {
-  color: var(--accent-cyan);
-  font-size: 0.86rem;
-  font-weight: 700;
-}
-
-.cert-card h3 {
-  margin-top: 8px;
-  font-size: 1.12rem;
-  line-height: 1.25;
-}
-
-.cert-card p {
-  color: var(--text-secondary);
 }
 
 .contact-grid {
@@ -1118,6 +1160,30 @@ dd {
   to { transform: scaleX(1); }
 }
 
+@keyframes splashGridDrift {
+  from { transform: translate3d(0, 0, 0); opacity: 0.18; }
+  to { transform: translate3d(26px, 18px, 0); opacity: 0.32; }
+}
+
+@keyframes splashAura {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(26deg) scale(1.04); }
+}
+
+@keyframes splashSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes splashLogoIn {
+  from { opacity: 0; transform: scale(0.86) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes splashLogoPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
 @media (max-width: 1060px) {
   .nav-panel {
     position: fixed;
@@ -1192,8 +1258,7 @@ dd {
     grid-template-columns: 1fr;
   }
 
-  .other-project-grid,
-  .cert-grid {
+  .other-project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1220,10 +1285,9 @@ dd {
     top: 78px;
   }
 
-  .site-header .brand-text {
-    max-width: 145px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  .brand-logo {
+    width: 74px;
+    height: 42px;
   }
 
   .language-select {
@@ -1258,8 +1322,7 @@ dd {
   }
 
   .info-grid,
-  .other-project-grid,
-  .cert-grid {
+  .other-project-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1278,17 +1341,25 @@ dd {
   .tech-card i {
     font-size: 2.2rem;
   }
+
+  .splash-card {
+    border-radius: 22px;
+    padding: 28px 20px;
+  }
+
+  .splash-logo-orbit {
+    width: min(210px, 70vw);
+  }
+
+  .splash-logo {
+    width: min(158px, 52vw);
+  }
 }
 
 @media (max-width: 380px) {
-  .site-header .brand-mark {
-    min-width: 40px;
-    height: 42px;
-    font-size: 1rem;
-  }
-
-  .site-header .brand-text {
-    max-width: 112px;
+  .brand-logo {
+    width: 64px;
+    height: 38px;
   }
 
   .nav-actions {
@@ -1321,6 +1392,14 @@ dd {
 
   .splash-screen {
     display: none;
+  }
+
+  .splash-screen::before,
+  .splash-screen::after,
+  .splash-ring,
+  .splash-logo,
+  .splash-progress::after {
+    animation: none;
   }
 
   body.splash-active main,

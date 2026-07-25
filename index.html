@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="css/components/section-header.css">
   <link rel="stylesheet" href="css/components/contact.css">
   <link rel="stylesheet" href="css/components/education.css">
+  <link rel="stylesheet" href="css/components/certifications.css">
+  <link rel="stylesheet" href="css/components/certificate-lightbox.css">
 
   <script type="application/ld+json">
   {
@@ -64,19 +66,24 @@
 
   <div class="splash-screen" id="splashScreen" aria-hidden="true">
     <div class="splash-card">
-      <div class="developer-mark">&lt;/&gt;</div>
-      <p class="splash-name">Ibrahim Boukharsa</p>
+      <div class="splash-logo-orbit">
+        <span class="splash-ring"></span>
+        <span class="splash-ring secondary"></span>
+        <img class="splash-logo logo-dark" src="assets/images/ib-logo.png" alt="" width="180" height="120">
+        <img class="splash-logo logo-light" src="assets/images/ib-logo-light.png" alt="" width="180" height="120">
+      </div>
       <p class="splash-role">Mobile Application Developer</p>
-     
+      <p class="splash-caption">Crafting mobile and web experiences</p>
       <span class="splash-progress"></span>
+      <span class="splash-loading">Loading portfolio</span>
     </div>
   </div>
 
   <header class="site-header" id="siteHeader">
     <nav class="navbar container" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Ibrahim Boukharsa home">
-        <span class="brand-mark">&lt;/&gt;</span>
-        <span class="brand-text">Ibrahim Boukharsa</span>
+        <img class="brand-logo logo-dark" src="assets/images/ib-logo.png" alt="" width="84" height="48">
+        <img class="brand-logo logo-light" src="assets/images/ib-logo-light.png" alt="" width="84" height="48">
       </a>
 
       <div class="nav-panel" id="navPanel">
@@ -233,10 +240,12 @@
       <div class="container">
         <div class="section-heading centered reveal" data-section-header>
           <span data-i18n="cert.label">CERTIFICATIONS</span>
-          <h2 data-i18n="cert.title">Certifications and Continuous Learning</h2>
-          <p data-i18n="cert.description">Continuous learning milestones that strengthen my programming and web development foundation.</p>
+          <h2 data-i18n="cert.title">Certifications et apprentissage continu</h2>
+          <p data-i18n="cert.description">Une selection de mes certifications en developpement, algorithmique et programmation.</p>
         </div>
-        <div class="cert-grid" id="certificationGrid"></div>
+        <div class="certificate-marquee-shell reveal" id="certificateMarquee" aria-label="Certification list">
+          <div class="certificate-marquee-track" id="certificationTrack"></div>
+        </div>
       </div>
     </section>
 
@@ -299,8 +308,8 @@
     <div class="container footer-grid">
       <div class="footer-intro">
         <a class="brand footer-brand" href="#home">
-          <span class="brand-mark">&lt;/&gt;</span>
-          <span class="brand-text">Ibrahim Boukharsa</span>
+          <img class="brand-logo logo-dark" src="assets/images/ib-logo.png" alt="Ibrahim Boukharsa logo" width="84" height="48">
+          <img class="brand-logo logo-light" src="assets/images/ib-logo-light.png" alt="Ibrahim Boukharsa logo" width="84" height="48">
         </a>
         <p>Mobile Application Developer</p>
       </div>
