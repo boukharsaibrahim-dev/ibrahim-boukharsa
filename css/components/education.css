@@ -94,37 +94,6 @@
     #131d2e;
 }
 
-.education-card-topline {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.education-icon {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(79, 124, 255, 0.28);
-  border-radius: 14px;
-  background: rgba(79, 124, 255, 0.10);
-  color: var(--accent-primary);
-}
-
-.education-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 30px;
-  padding: 4px 10px;
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  border-radius: 999px;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
 .education-timeline-card h3 {
   margin: 0;
   color: #f8fafc;
@@ -141,8 +110,7 @@
 }
 
 .education-period,
-.education-specialization,
-.education-description {
+.education-specialization {
   margin: 10px 0 0;
   color: #a7b0c0;
 }
@@ -154,11 +122,6 @@
 
 .education-specialization {
   font-size: 0.92rem;
-}
-
-.education-description {
-  font-size: clamp(0.9rem, 1.2vw, 1rem);
-  line-height: 1.6;
 }
 
 .education-timeline-item--right .education-date {

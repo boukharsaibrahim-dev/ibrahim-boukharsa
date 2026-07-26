@@ -2,7 +2,7 @@ import { initContactForm } from "./components/contact-form.js";
 import { initCertificationMarquee } from "./components/certification-marquee.js";
 import { renderEducationTimeline } from "./components/education-timeline.js";
 import { initSectionHeaders } from "./components/section-header.js";
-import { renderFeaturedProjectCard, renderOtherProjectCard } from "./components/project-card.js";
+import { renderFeaturedProjectCard } from "./components/project-card.js";
 import { initProjectCaseStudies } from "./components/project-case-study.js";
 import { initProjectGallery } from "./components/project-gallery.js";
 import { initPrivateRepositoryModal } from "./components/private-repository-modal.js";
@@ -72,7 +72,6 @@ const translations = {
     "projects.label": "PROJECTS",
     "projects.title": "Featured Projects",
     "projects.description": "Selected applications and digital products built with a focus on usability, structure and real workflows.",
-    "projects.other": "Other Projects",
     "project.github": "GitHub",
     "project.caseStudy": "Case Study",
     "project.screenshots": "Screenshots",
@@ -128,7 +127,6 @@ const translations = {
     "projects.label": "PROJETS",
     "projects.title": "Projets principaux",
     "projects.description": "Applications et produits digitaux selectionnes, construits avec une attention particuliere a l'utilisabilite et aux vrais workflows.",
-    "projects.other": "Autres projets",
     "project.github": "GitHub",
     "project.caseStudy": "Etude de cas",
     "project.screenshots": "Captures",
@@ -300,11 +298,9 @@ function initReveal() {
 
 function renderProjects() {
   const featuredRoot = document.getElementById("featuredProjects");
-  const otherRoot = document.getElementById("otherProjects");
-  if (!featuredRoot || !otherRoot) return;
+  if (!featuredRoot) return;
 
   featuredRoot.innerHTML = projects.filter((project) => project.featured).map(renderFeaturedProjectCard).join("");
-  otherRoot.innerHTML = projects.filter((project) => !project.featured).map(renderOtherProjectCard).join("");
 
   initReveal();
 }

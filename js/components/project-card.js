@@ -35,18 +35,6 @@ function renderPrivateRepositoryHint(project) {
   return `<p class="project-private-note">Private repository - preview available</p>`;
 }
 
-export function renderOtherProjectCard(project) {
-  return `
-    <article class="other-card">
-      <p class="project-category">${escapeHtml(project.category)}</p>
-      <h3>${escapeHtml(project.name)}</h3>
-      <p>${escapeHtml(project.description)}</p>
-      <div class="project-tags">${project.technologies.slice(0, 4).map(renderTag).join("")}</div>
-      <p class="project-status">Status: ${escapeHtml(project.status)}</p>
-    </article>
-  `;
-}
-
 function renderTag(value) {
   return `<span class="project-tag">${escapeHtml(value)}</span>`;
 }

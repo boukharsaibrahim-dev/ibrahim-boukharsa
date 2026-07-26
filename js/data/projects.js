@@ -91,49 +91,5 @@ export const projects = [
       note: "This repository is private. Source code access can be provided upon request."
     },
     screenshots: []
-  },
-  {
-    id: "coffee-shop",
-    featured: false,
-    name: "Coffee Shop",
-    category: "Web project",
-    status: "Existing portfolio project",
-    description: "Responsive web project for presenting cafe products and reservation-oriented content.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
-    githubUrl: "",
-    screenshots: []
-  },
-  {
-    id: "hotel-management",
-    featured: false,
-    name: "Hotel Management",
-    category: "Web project",
-    status: "Existing portfolio project",
-    description: "Hotel management web application concept with reservations, rooms, clients and billing workflows.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"],
-    githubUrl: "",
-    screenshots: []
-  },
-  {
-    id: "stock-management",
-    featured: false,
-    name: "Stock Management Application",
-    category: "Desktop project",
-    status: "Existing portfolio project",
-    description: "Desktop stock management application with a graphical interface and local data storage.",
-    technologies: ["Python", "SQLite"],
-    githubUrl: "",
-    screenshots: []
-  },
-  {
-    id: "personal-portfolio",
-    featured: false,
-    name: "Personal Portfolio",
-    category: "Portfolio website",
-    status: "Current website",
-    description: "Responsive personal portfolio presenting professional profile, projects and contact options.",
-    technologies: ["HTML5", "CSS3", "JavaScript"],
-    githubUrl: "https://github.com/boukharsaibrahim-dev/ibrahim-boukharsa",
-    screenshots: []
   }
 ];

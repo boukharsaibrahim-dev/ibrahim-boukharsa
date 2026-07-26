@@ -745,7 +745,6 @@ h1 {
 .info-grid div,
 .timeline-card,
 .project-card,
-.other-card,
 .tech-card {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
@@ -847,14 +846,12 @@ dd {
   margin-top: 42px;
 }
 
-.project-card,
-.other-card {
+.project-card {
   overflow: hidden;
   transition: transform 240ms var(--ease), border-color 240ms var(--ease), box-shadow 240ms var(--ease);
 }
 
-.project-card:hover,
-.other-card:hover {
+.project-card:hover {
   transform: translateY(-4px);
   border-color: var(--border-hover);
   box-shadow: var(--shadow-soft);
@@ -928,8 +925,7 @@ dd {
   font-weight: 600;
 }
 
-.project-body p,
-.other-card p {
+.project-body p {
   color: var(--text-secondary);
 }
 
@@ -958,25 +954,6 @@ dd {
 
 .text-button i {
   color: var(--accent-primary);
-}
-
-.other-projects {
-  margin-top: 56px;
-}
-
-.other-projects h3 {
-  font-size: 1.4rem;
-  margin-bottom: 18px;
-}
-
-.other-project-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.other-card {
-  padding: 22px;
 }
 
 .marquee-shell {
@@ -1279,10 +1256,6 @@ dd {
     grid-template-columns: 1fr;
   }
 
-  .other-project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .footer-grid {
     grid-template-columns: 1fr;
   }
@@ -1342,8 +1315,7 @@ dd {
     border-radius: 24px;
   }
 
-  .info-grid,
-  .other-project-grid {
+  .info-grid {
     grid-template-columns: 1fr;
   }
 
