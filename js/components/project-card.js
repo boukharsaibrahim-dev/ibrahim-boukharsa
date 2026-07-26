@@ -36,8 +36,28 @@ function renderPrivateRepositoryHint(project) {
 }
 
 function renderTag(value) {
-  return `<span class="project-tag">${escapeHtml(value)}</span>`;
+  const icon = technologyIcons[value] || "fa-solid fa-code";
+  return `
+    <span class="project-tag technology-icon-badge" role="img" aria-label="${escapeHtml(value)}" title="${escapeHtml(value)}">
+      <i class="${escapeHtml(icon)}" aria-hidden="true"></i>
+    </span>
+  `;
 }
+
+const technologyIcons = {
+  Flutter: "devicon-flutter-plain colored",
+  Firebase: "devicon-firebase-plain colored",
+  Provider: "fa-solid fa-layer-group",
+  GoRouter: "fa-solid fa-route",
+  PHP: "devicon-php-plain colored",
+  MySQL: "devicon-mysql-plain colored",
+  "REST API": "fa-solid fa-plug",
+  Git: "devicon-git-plain colored",
+  "Clean Architecture": "fa-solid fa-diagram-project",
+  "Firebase Authentication": "fa-solid fa-shield-halved",
+  "Cloud Firestore": "fa-solid fa-database",
+  "Firebase Cloud Messaging": "fa-solid fa-bell"
+};
 
 function escapeHtml(value) {
   return String(value)

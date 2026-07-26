@@ -6,6 +6,7 @@ import { renderFeaturedProjectCard } from "./components/project-card.js";
 import { initProjectCaseStudies } from "./components/project-case-study.js";
 import { initProjectGallery } from "./components/project-gallery.js";
 import { initPrivateRepositoryModal } from "./components/private-repository-modal.js";
+import { initCustomCursor } from "./components/custom-cursor.js";
 import { projects } from "./data/projects.js";
 
 const contact = {
@@ -155,6 +156,7 @@ const translations = {
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initCustomCursor();
   initSplash();
   initLanguage();
   initSectionHeaders();
