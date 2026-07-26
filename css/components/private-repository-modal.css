@@ -1,0 +1,144 @@
+body.private-repo-open {
+  overflow: hidden;
+}
+
+.private-repo-modal {
+  width: min(1200px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 22px;
+  background: #0b1120;
+  color: #f8fafc;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.private-repo-modal::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.private-repo-inner {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.private-repo-close {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 14px;
+  background: rgba(16, 24, 39, 0.92);
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.private-repo-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.private-repo-heading > i {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(79, 124, 255, 0.28);
+  border-radius: 18px;
+  background: rgba(79, 124, 255, 0.10);
+  color: #f8fafc;
+  font-size: 1.45rem;
+}
+
+.private-repo-heading h3 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: clamp(1.35rem, 3vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.private-repo-heading p,
+.private-repo-note {
+  margin: 6px 0 0;
+  color: #a7b0c0;
+}
+
+.private-repo-image-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 18px;
+  background: #070b14;
+  cursor: zoom-in;
+}
+
+.private-repo-modal.expanded .private-repo-image-button {
+  cursor: zoom-out;
+}
+
+.private-repo-image {
+  width: 100%;
+  max-height: 68vh;
+  display: block;
+  object-fit: contain;
+  background: #070b14;
+}
+
+.private-repo-modal.expanded .private-repo-image {
+  max-height: none;
+}
+
+.private-repo-note {
+  padding: 14px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 16px;
+  background: rgba(148, 163, 184, 0.06);
+  font-weight: 700;
+}
+
+.private-repo-close:focus-visible,
+.private-repo-image-button:focus-visible {
+  outline: 2px solid #7657f6;
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .private-repo-modal {
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 24px);
+    border-radius: 18px;
+  }
+
+  .private-repo-inner {
+    max-height: calc(100vh - 24px);
+    padding: 16px;
+  }
+
+  .private-repo-heading {
+    align-items: flex-start;
+  }
+
+  .private-repo-heading > i {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 16px;
+  }
+
+  .private-repo-image {
+    max-height: 62vh;
+  }
+}

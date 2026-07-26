@@ -2,6 +2,11 @@ import { initContactForm } from "./components/contact-form.js";
 import { initCertificationMarquee } from "./components/certification-marquee.js";
 import { renderEducationTimeline } from "./components/education-timeline.js";
 import { initSectionHeaders } from "./components/section-header.js";
+import { renderFeaturedProjectCard, renderOtherProjectCard } from "./components/project-card.js";
+import { initProjectCaseStudies } from "./components/project-case-study.js";
+import { initProjectGallery } from "./components/project-gallery.js";
+import { initPrivateRepositoryModal } from "./components/private-repository-modal.js";
+import { projects } from "./data/projects.js";
 
 const contact = {
   email: "boukharsaibrahim@gmail.com",
@@ -11,90 +16,6 @@ const contact = {
   whatsapp: "https://wa.me/qr/A6IXHN5WWONQN1",
   cv: "assets/pdf/cv de ibrahim boukharsa.pdf"
 };
-
-const projects = [
-  {
-    id: "smart-marketing-hub",
-    featured: true,
-    name: "Smart Marketing Hub",
-    category: "Final Year Project - Mobile and Web Marketing Management Application",
-    target: "Small and medium-sized businesses",
-    status: "Academic project",
-    cover: "Marketing platform",
-    description: "Cross-platform mobile and web application designed to manage marketing services for small and medium-sized businesses.",
-    details: "Smart Marketing Hub follows Clean Architecture principles and uses Provider for state management. It includes role-based access control for Administrator, Employee and Client profiles.",
-    technologies: ["Flutter", "Firebase", "Provider", "GoRouter", "REST API", "Firebase Authentication", "Cloud Firestore", "Firebase Cloud Messaging", "Clean Architecture"],
-    features: [
-      "Secure account management with Firebase Authentication",
-      "Real-time synchronization using Cloud Firestore",
-      "Push notifications using Firebase Cloud Messaging",
-      "Role-based access control",
-      "Marketing service management",
-      "Dashboard and reporting",
-      "Analytical interfaces",
-      "Responsive mobile and web interface",
-      "Navigation using GoRouter",
-      "REST API integration"
-    ]
-  },
-  {
-    id: "moneymaster",
-    featured: true,
-    name: "MoneyMaster",
-    category: "Mobile Financial Management Application",
-    status: "Academic project",
-    cover: "Finance app",
-    description: "Mobile budget-management application designed to help users monitor expenses and manage personal finances.",
-    details: "MoneyMaster uses a client-server architecture with REST API communication and a MySQL database. The user experience is optimized for Android and iOS.",
-    technologies: ["Flutter", "PHP", "MySQL", "REST API"],
-    features: [
-      "Budget tracking",
-      "Interactive data visualizations",
-      "Expense categorization",
-      "Intelligent real-time alerts",
-      "Client-server architecture",
-      "REST API communication",
-      "MySQL database",
-      "User experience optimized for Android and iOS"
-    ]
-  },
-  {
-    id: "coffee-shop",
-    featured: false,
-    name: "Coffee Shop",
-    category: "Web project",
-    status: "Existing portfolio project",
-    description: "Responsive web project for presenting cafe products and reservation-oriented content.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"]
-  },
-  {
-    id: "hotel-management",
-    featured: false,
-    name: "Hotel Management",
-    category: "Web project",
-    status: "Existing portfolio project",
-    description: "Hotel management web application concept with reservations, rooms, clients and billing workflows.",
-    technologies: ["HTML5", "CSS3", "JavaScript", "PHP", "MySQL"]
-  },
-  {
-    id: "stock-management",
-    featured: false,
-    name: "Stock Management Application",
-    category: "Desktop project",
-    status: "Existing portfolio project",
-    description: "Desktop stock management application with a graphical interface and local data storage.",
-    technologies: ["Python", "SQLite"]
-  },
-  {
-    id: "personal-portfolio",
-    featured: false,
-    name: "Personal Portfolio",
-    category: "Portfolio website",
-    status: "Current website",
-    description: "Responsive personal portfolio presenting professional profile, projects and contact options.",
-    technologies: ["HTML5", "CSS3", "JavaScript"]
-  }
-];
 
 const technologies = [
   ["Flutter", "devicon-flutter-plain colored"],
@@ -152,6 +73,9 @@ const translations = {
     "projects.title": "Featured Projects",
     "projects.description": "Selected applications and digital products built with a focus on usability, structure and real workflows.",
     "projects.other": "Other Projects",
+    "project.github": "GitHub",
+    "project.caseStudy": "Case Study",
+    "project.screenshots": "Screenshots",
     "tech.label": "MY TECH STACK",
     "tech.title": "Technologies I Use",
     "tech.description": "Technologies, frameworks and tools I use to build modern mobile and web applications.",
@@ -205,6 +129,9 @@ const translations = {
     "projects.title": "Projets principaux",
     "projects.description": "Applications et produits digitaux selectionnes, construits avec une attention particuliere a l'utilisabilite et aux vrais workflows.",
     "projects.other": "Autres projets",
+    "project.github": "GitHub",
+    "project.caseStudy": "Etude de cas",
+    "project.screenshots": "Captures",
     "tech.label": "STACK TECHNIQUE",
     "tech.title": "Technologies utilisees",
     "tech.description": "Technologies, frameworks et outils que j'utilise pour construire des applications mobiles et web modernes.",
@@ -236,6 +163,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initNavigation();
   initReveal();
   renderProjects();
+  initProjectCaseStudies(projects);
+  initProjectGallery(projects);
+  initPrivateRepositoryModal(projects);
   renderTechnologies();
   renderEducationTimeline();
   initReveal();
@@ -303,6 +233,10 @@ function applyLanguage(language) {
     const value = translations[language]?.[key] || translations.en[key];
     if (value) element.textContent = value;
   });
+  document.querySelectorAll("[data-screenshot-count]").forEach((element) => {
+    const label = translations[language]?.["project.screenshots"] || translations.en["project.screenshots"];
+    element.textContent = `${label} (${element.dataset.screenshotCount})`;
+  });
 }
 
 function initNavigation() {
@@ -369,67 +303,11 @@ function renderProjects() {
   const otherRoot = document.getElementById("otherProjects");
   if (!featuredRoot || !otherRoot) return;
 
-  featuredRoot.innerHTML = projects.filter((project) => project.featured).map((project) => `
-    <article class="project-card reveal">
-      <div class="project-media" data-cover="${escapeHtml(project.cover)}" role="img" aria-label="${escapeHtml(project.name)} cover visual"></div>
-      <div class="project-body">
-        <p class="project-category">${escapeHtml(project.category)}</p>
-        <h3>${escapeHtml(project.name)}</h3>
-        <p>${escapeHtml(project.description)}</p>
-        <div class="project-tags">${project.technologies.slice(0, 4).map(tag).join("")}</div>
-        <p class="project-status">Status: ${escapeHtml(project.status)}</p>
-        <div class="project-actions">
-          <button class="button button-secondary" type="button" data-project="${project.id}">View details</button>
-        </div>
-      </div>
-    </article>
-  `).join("");
-
-  otherRoot.innerHTML = projects.filter((project) => !project.featured).map((project) => `
-    <article class="other-card">
-      <p class="project-category">${escapeHtml(project.category)}</p>
-      <h3>${escapeHtml(project.name)}</h3>
-      <p>${escapeHtml(project.description)}</p>
-      <div class="project-tags">${project.technologies.slice(0, 4).map(tag).join("")}</div>
-      <p class="project-status">Status: ${escapeHtml(project.status)}</p>
-    </article>
-  `).join("");
-
-  featuredRoot.querySelectorAll("[data-project]").forEach((button) => {
-    button.addEventListener("click", () => openProjectDialog(button.dataset.project));
-  });
+  featuredRoot.innerHTML = projects.filter((project) => project.featured).map(renderFeaturedProjectCard).join("");
+  otherRoot.innerHTML = projects.filter((project) => !project.featured).map(renderOtherProjectCard).join("");
 
   initReveal();
 }
-
-function openProjectDialog(projectId) {
-  const project = projects.find((item) => item.id === projectId);
-  const dialog = document.getElementById("projectDialog");
-  const content = document.getElementById("projectDialogContent");
-  if (!project || !dialog || !content) return;
-
-  content.innerHTML = `
-    <p class="project-category">${escapeHtml(project.category)}</p>
-    <h2 id="projectDialogTitle">${escapeHtml(project.name)}</h2>
-    <div class="project-media dialog-cover" data-cover="${escapeHtml(project.cover)}" role="img" aria-label="${escapeHtml(project.name)} cover visual"></div>
-    <p>${escapeHtml(project.details || project.description)}</p>
-    ${project.target ? `<p><strong>Target:</strong> ${escapeHtml(project.target)}</p>` : ""}
-    <div class="dialog-section">
-      <h4>Key features</h4>
-      <ul class="check-list">${project.features.map((feature) => `<li>${escapeHtml(feature)}</li>`).join("")}</ul>
-    </div>
-    <div class="dialog-section">
-      <h4>Technologies</h4>
-      <div class="tag-row">${project.technologies.map(tag).join("")}</div>
-    </div>
-  `;
-
-  dialog.showModal();
-}
-
-document.getElementById("dialogClose")?.addEventListener("click", () => {
-  document.getElementById("projectDialog")?.close();
-});
 
 function renderTechnologies() {
   const root = document.getElementById("technologyTrack");
@@ -477,10 +355,6 @@ function initTechnologyDrag() {
   shell.addEventListener("pointerup", stopDragging);
   shell.addEventListener("pointercancel", stopDragging);
   shell.addEventListener("pointerleave", stopDragging);
-}
-
-function tag(value) {
-  return `<span class="project-tag">${escapeHtml(value)}</span>`;
 }
 
 function escapeHtml(value) {
