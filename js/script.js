@@ -14,7 +14,7 @@ const contact = {
   phone: "+212 605 328 081",
   github: "https://github.com/boukharsaibrahim-dev",
   linkedin: "https://www.linkedin.com/in/ibrahim-boukharsa-19500a2a7?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
-  whatsapp: "https://wa.me/qr/A6IXHN5WWONQN1",
+  whatsapp: "https://wa.me/212605328081",
   cv: "assets/pdf/cv de ibrahim boukharsa.pdf"
 };
 
